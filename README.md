@@ -1,5 +1,24 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+# README
 
-# wedding
+This README would normally document whatever steps are necessary to get the
+application up and running.
 
-Created in [T3 Code](https://t3.codes).
+Things you may want to cover:
+
+* Ruby version
+
+* System dependencies
+
+* Configuration
+
+* Database creation
+
+* Database initialization
+
+* How to run the test suite
+
+* Services (job queues, cache servers, search engines, etc.)
+
+* Deployment instructions
+
+* ...
