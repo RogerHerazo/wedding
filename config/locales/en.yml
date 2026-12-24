@@ -1,31 +1,167 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  activerecord:
+    models:
+      rsvp: "RSVP"
+    attributes:
+      rsvp:
+        guest_name: "Guest name"
+        attending: "Attendance"
+        dietary_notes: "Dietary notes"
+        song_request: "Song request"
+
+  wedding:
+    meta:
+      title: "Rossimari & Roger — July 3, 2027"
+    masthead:
+      monogram_aria: "Rossimari and Roger — Top"
+      date: "July 3, 2027"
+      location: "Barranquilla, Atlántico, Colombia"
+      countdown_label: "COUNTDOWN TO THE WEDDING"
+      days: "DAYS"
+      hours: "HOURS"
+      minutes: "MIN"
+      seconds: "SEC"
+      lang_switch_aria: "Language switch"
+      page_title: "Rossimari and Roger"
+    nav:
+      aria_label: "Wedding sections"
+      story: "Our Story"
+      weekend: "Weekend"
+      attire: "Attire"
+      travel: "Travel"
+      rsvp: "RSVP"
+      registry: "Gifts"
+    hero:
+      aria_label: "Rossimari and Roger"
+      image_alt: "Black-and-white portrait of Roger and Rossimari gazing at each other by the sea"
+    story:
+      heading: "Our story"
+      invitation_label: "THE INVITATION"
+      invitation_text: "Dear family and friends, Rossimari Ahumada Navarro and Roger Andrés Herazo Reyes are thrilled to share our joy with you. Join us in Barranquilla as we begin this beautiful journey together. Your presence will make our day truly unforgettable."
+      milestones:
+        first_hello:
+          caption: "Our first hello"
+          alt: "Rossimari and Roger smiling at each other by the ocean"
+        first_trip:
+          caption: "Our first trip"
+          alt: "Rossimari and Roger embracing beneath coastal palm trees"
+        proposal:
+          caption: "The proposal"
+          alt: "Roger kneeling on one knee proposing to Rossimari by the sea"
+    weekend:
+      heading: "Wedding Weekend"
+      view_map: "VIEW ON MAP"
+      thursday:
+        name: "Thursday"
+        subtitle: "Arrivals & rest"
+        date: "JULY 1, 2027"
+        event_title: "Check-in & quiet arrival"
+        event_time: "Free day"
+        event_note: "Arrive in Barranquilla and unwind in Alto Prado, with no formal schedule."
+      friday:
+        name: "Friday"
+        subtitle: "Welcome evening"
+        date: "JULY 2, 2027"
+        event_title: "Welcome Drinks"
+        event_time: "6:30 PM (TBC)"
+        event_note: "A relaxed gathering in Alto Prado to greet out-of-town guests, wrapping up early so everyone rests well before the wedding."
+      saturday:
+        name: "Saturday"
+        subtitle: "The Big Day"
+        date: "JULY 3, 2027"
+        ceremony_title: "Wedding Ceremony"
+        ceremony_time: "3:30 PM"
+        ceremony_note: "Iglesia La Torcoroma (Parroquia Nuestra Señora de las Gracias de Torcoroma, Calle 84 #51-45, Alto Prado)."
+        ceremony_map_label: "CHURCH MAP"
+        ceremony_map_title: "Map of Parroquia Nuestra Señora de las Gracias de Torcoroma, Barranquilla"
+        reception_title: "Cocktail & Reception"
+        reception_time: "6:00 PM"
+        reception_note: "Hotel Country International (Carrera 52 #75-30, Alto Prado, 8 min from the church)."
+        reception_map_label: "RECEPTION MAP"
+        reception_map_title: "Map of Hotel Country International, Barranquilla"
+        dinner_title: "Dinner & Party"
+        dinner_time: "8:00 PM"
+        dinner_note: "Hotel Country International. Dinner, toasts, live music, and dancing into the night."
+      sunday:
+        name: "Sunday"
+        subtitle: "Rest & recovery"
+        date: "JULY 4, 2027"
+        event_title: "Unwind at your own pace"
+        event_time: "No fixed schedule"
+        event_note: "Hotel pool, a stroll along the Gran Malecón del Río, or a beach afternoon in Puerto Colombia."
+      monday:
+        name: "Holiday Monday"
+        subtitle: "Farewell"
+        date: "JULY 5, 2027"
+        event_title: "Farewell Brunch"
+        event_time: "11:00 AM (Optional)"
+        event_note: "Public holiday in Colombia — a laid-back coastal breakfast before afternoon flights home."
+    attire:
+      heading: "Attire"
+      palette_label: "COLOUR PALETTE (PROVISIONAL)"
+      palette_aria: "Wedding colour palette"
+      copy: "For our wedding in Barranquilla, we envision an elegant and airy style. Think lightweight fabrics, flowing silhouettes, and crisp tailoring suited for the warm Caribbean climate. Final color palette coming soon."
+      women_label: "WOMEN · ROSSIMARI"
+      women_alt: "Women's attire inspiration"
+      men_label: "MEN · ROGER"
+      men_alt: "Men's attire inspiration"
+    travel:
+      heading: "Travel"
+      intro: "If you’re traveling to Barranquilla, we’ve selected three wonderful hotels in Alto Prado, just minutes from Iglesia La Torcoroma and the reception."
+      book_stay: "BOOK YOUR STAY"
+      view_map: "VIEW ON MAP"
+      hotels:
+        country_international:
+          name: "Hotel Country International"
+          map_title: "Map of Hotel Country International, Barranquilla"
+          description: "Located at Carrera 52 #75-30, Alto Prado. Our official reception venue — the easiest way to enjoy the celebration and head straight upstairs to rest, less than 10 minutes from Iglesia La Torcoroma."
+        estelar:
+          name: "Hotel Estelar en Alto Prado"
+          map_title: "Map of Hotel Estelar en Alto Prado, Barranquilla"
+          description: "A five-star landmark in the heart of Alto Prado featuring spacious rooms, a pool, great dining, and quick access to both Iglesia La Torcoroma and Hotel Country International."
+        nh_collection:
+          name: "NH Collection Smartsuites Royal"
+          map_title: "Map of Hotel NH Collection Barranquilla Smartsuites Royal"
+          description: "Modern, sunlit suites located right between La Torcoroma and Hotel Country International, steps from Villa Country shopping center, cafés, and Alto Prado restaurants."
+      arrival:
+        plane:
+          title: "BY PLANE"
+          text: "Fly into Ernesto Cortissoz International Airport (BAQ), about 35–45 minutes from Alto Prado by authorized taxi or Uber."
+        taxi:
+          title: "BY TAXI OR APP"
+          text: "Uber, InDrive, and local taxis run 24/7. The ride between La Torcoroma and Hotel Country International is about 8 minutes."
+        car:
+          title: "BY CAR"
+          text: "Hotel Country International offers guest parking on-site, and parking areas are available near the church."
+        foot:
+          title: "ON FOOT"
+          text: "Alto Prado is a leafy, walkable neighborhood with cafés, restaurants, and our recommended hotels nearby."
+        coast:
+          title: "ALONG THE COAST"
+          text: "Combining the long weekend with Cartagena or Santa Marta? Barranquilla is ~2 hours away along the Vía al Mar."
+    rsvp:
+      monogram_aria: "R and R monogram"
+      scroll_continue: "Scroll to continue"
+      heading: "CONFIRM YOUR ATTENDANCE"
+      name_label: "Full Name"
+      name_placeholder: "e.g. Camila & Andrés"
+      attendance_label: "Attendance"
+      attendance_yes: "Joyfully Accepts"
+      attendance_no: "Regretfully Declines"
+      dietary_label: "Dietary Notes"
+      dietary_placeholder: "Allergies or preferences"
+      song_label: "Song Request"
+      song_placeholder: "A track for the dance floor"
+      submit: "SEND RSVP"
+      error_generic: "Unable to submit right now. Please try again."
+      default_guest: "dear guest"
+      accepted_message: "Thank you, %{name}. We cannot wait to celebrate with you in Barranquilla."
+      declined_message: "Thank you for letting us know, %{name}. You will be missed."
+    registry:
+      heading: "Gifts & Registry"
+      left_label: "YOUR PRESENCE IS OUR GREATEST GIFT"
+      right_label: "GIFTS & HONEYMOON FUND · DETAILS COMING SOON"
+    footer:
+      closing_line_1: "We are so excited to celebrate"
+      closing_line_2: "this special day with you!"
+      love_story: "OUR LOVE STORY"

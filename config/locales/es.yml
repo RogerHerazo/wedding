@@ -1,0 +1,173 @@
+es:
+  activerecord:
+    models:
+      rsvp: "Confirmación"
+    attributes:
+      rsvp:
+        guest_name: "El nombre completo"
+        attending: "La asistencia"
+        dietary_notes: "Las restricciones alimentarias"
+        song_request: "La canción"
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "no puede estar en blanco"
+      inclusion: "no es una opción válida"
+      too_long: "es demasiado largo (máximo %{count} caracteres)"
+
+  wedding:
+    meta:
+      title: "Rossimari & Roger — 3 de julio de 2027"
+    masthead:
+      monogram_aria: "Rossimari y Roger — Inicio"
+      date: "3 de julio de 2027"
+      location: "Barranquilla, Atlántico, Colombia"
+      countdown_label: "CUENTA REGRESIVA PARA LA BODA"
+      days: "DÍAS"
+      hours: "HORAS"
+      minutes: "MIN"
+      seconds: "SEG"
+      lang_switch_aria: "Selector de idioma"
+      page_title: "Rossimari y Roger"
+    nav:
+      aria_label: "Secciones de la boda"
+      story: "Nuestra Historia"
+      weekend: "Fin de Semana"
+      attire: "Vestimenta"
+      travel: "Viaje"
+      rsvp: "RSVP"
+      registry: "Regalos"
+    hero:
+      aria_label: "Rossimari y Roger"
+      image_alt: "Retrato en blanco y negro de Roger y Rossimari mirándose frente al mar"
+    story:
+      heading: "Nuestra historia"
+      invitation_label: "LA INVITACIÓN"
+      invitation_text: "Queridos familiares y amigos, Rossimari Ahumada Navarro y Roger Andrés Herazo Reyes estamos felices de compartir nuestra alegría con ustedes. Acompáñennos en Barranquilla para celebrar este hermoso camino juntos. Su presencia hará nuestro día verdaderamente inolvidable."
+      milestones:
+        first_hello:
+          caption: "Nuestro primer hola"
+          alt: "Rossimari y Roger sonriendo y mirándose frente al mar"
+        first_trip:
+          caption: "Nuestro primer viaje"
+          alt: "Rossimari y Roger abrazados bajo palmeras junto a la playa"
+        proposal:
+          caption: "La propuesta"
+          alt: "Roger arrodillado pidiéndole matrimonio a Rossimari frente al mar"
+    weekend:
+      heading: "Fin de Semana"
+      view_map: "VER EN MAPA"
+      thursday:
+        name: "Jueves"
+        subtitle: "Llegadas y descanso"
+        date: "1 DE JULIO DE 2027"
+        event_title: "Instalación y bienvenida tranquila"
+        event_time: "Día libre"
+        event_note: "Llegada a Barranquilla y descanso en Alto Prado, sin agenda formal."
+      friday:
+        name: "Viernes"
+        subtitle: "Noche de bienvenida"
+        date: "2 DE JULIO DE 2027"
+        event_title: "Cóctel de bienvenida"
+        event_time: "6:30 PM (Por confirmar)"
+        event_note: "Encuentro relajado en Alto Prado para saludar a quienes viajan de fuera, terminando temprano para descansar antes de la boda."
+      saturday:
+        name: "Sábado"
+        subtitle: "El Gran Día"
+        date: "3 DE JULIO DE 2027"
+        ceremony_title: "Ceremonia religiosa"
+        ceremony_time: "3:30 PM"
+        ceremony_note: "Iglesia La Torcoroma (Parroquia Nuestra Señora de las Gracias de Torcoroma, Calle 84 #51-45, Alto Prado)."
+        ceremony_map_label: "MAPA DE LA IGLESIA"
+        ceremony_map_title: "Mapa de Parroquia Nuestra Señora de las Gracias de Torcoroma, Barranquilla"
+        reception_title: "Cóctel y Recepción"
+        reception_time: "6:00 PM"
+        reception_note: "Hotel Country International (Carrera 52 #75-30, Alto Prado, a 8 min de la iglesia)."
+        reception_map_label: "MAPA DE LA RECEPCIÓN"
+        reception_map_title: "Mapa de Hotel Country International, Barranquilla"
+        dinner_title: "Cena y Fiesta"
+        dinner_time: "8:00 PM"
+        dinner_note: "Hotel Country International. Cena, brindis, música en vivo y baile hasta el amanecer."
+      sunday:
+        name: "Domingo"
+        subtitle: "Día libre y descanso"
+        date: "4 DE JULIO DE 2027"
+        event_title: "Descanso a tu propio ritmo"
+        event_time: "Sin agenda fija"
+        event_note: "Piscina en el hotel, paseo por el Gran Malecón del Río o tarde de playa en Puerto Colombia."
+      monday:
+        name: "Lunes festivo"
+        subtitle: "Despedida"
+        date: "5 DE JULIO DE 2027"
+        event_title: "Brunch de despedida"
+        event_time: "11:00 AM (Opcional)"
+        event_note: "Festivo en Colombia — desayuno costeño relajado antes de los vuelos de regreso."
+    attire:
+      heading: "Vestimenta"
+      palette_label: "PALETA DE COLORES (PROVISIONAL)"
+      palette_aria: "Paleta de colores de la boda"
+      copy: "Para nuestra boda en Barranquilla imaginamos un estilo elegante y fresco. Telas ligeras, caída fluida y cortes impecables pensados para el clima cálido del Caribe. Próximamente confirmaremos la paleta definitiva."
+      women_label: "ELLAS · ROSSIMARI"
+      women_alt: "Inspiración de vestimenta para mujeres"
+      men_label: "ELLOS · ROGER"
+      men_alt: "Inspiración de vestimenta para hombres"
+    travel:
+      heading: "Viaje"
+      intro: "Si viajas desde fuera de Barranquilla, seleccionamos tres hoteles excelentes en Alto Prado, a pocos minutos de la Iglesia La Torcoroma y de la recepción."
+      book_stay: "RESERVA TU ESTADÍA"
+      view_map: "VER EN MAPA"
+      hotels:
+        country_international:
+          name: "Hotel Country International"
+          map_title: "Mapa de Hotel Country International, Barranquilla"
+          description: "Ubicado en Carrera 52 #75-30, Alto Prado. Es la sede oficial de nuestra recepción: la opción más práctica para disfrutar la fiesta y subir directo a descansar, a menos de 10 minutos de la Iglesia La Torcoroma."
+        estelar:
+          name: "Hotel Estelar en Alto Prado"
+          map_title: "Mapa de Hotel Estelar en Alto Prado, Barranquilla"
+          description: "Un referente cinco estrellas en el corazón de Alto Prado, con habitaciones amplias, piscina, excelente gastronomía y acceso rápido tanto a la Iglesia La Torcoroma como al Hotel Country International."
+        nh_collection:
+          name: "NH Collection Smartsuites Royal"
+          map_title: "Mapa de Hotel NH Collection Barranquilla Smartsuites Royal"
+          description: "Suites modernas y luminosas justo entre La Torcoroma y el Hotel Country International, a pasos del centro comercial Villa Country, cafés y restaurantes de Alto Prado."
+      arrival:
+        plane:
+          title: "EN AVIÓN"
+          text: "Vuela al Aeropuerto Internacional Ernesto Cortissoz (BAQ), a unos 35–45 minutos de Alto Prado en taxi autorizado o Uber."
+        taxi:
+          title: "EN TAXI O APP"
+          text: "Uber, InDrive y taxis locales funcionan las 24 horas. El trayecto entre La Torcoroma y Country International toma ~8 minutos."
+        car:
+          title: "EN CARRO"
+          text: "El Hotel Country International dispone de parqueadero para invitados y hay zonas de estacionamiento cerca de la parroquia."
+        foot:
+          title: "A PIE"
+          text: "Alto Prado es una zona tranquila y arbolada para caminar entre cafés, restaurantes y los hoteles recomendados."
+        coast:
+          title: "POR LA COSTA"
+          text: "Si combinas el puente festivo con Cartagena o Santa Marta, Barranquilla está a unas 2 horas por la Vía al Mar."
+    rsvp:
+      monogram_aria: "Monograma R y R"
+      scroll_continue: "Desliza para continuar"
+      heading: "CONFIRMA TU ASISTENCIA"
+      name_label: "Nombre completo"
+      name_placeholder: "Ej. Camila y Andrés"
+      attendance_label: "Asistencia"
+      attendance_yes: "Confirmo con alegría"
+      attendance_no: "Lamentablemente no podré asistir"
+      dietary_label: "Restricciones alimentarias"
+      dietary_placeholder: "Alergias o preferencias"
+      song_label: "Canción para la pista"
+      song_placeholder: "Una canción que no puede faltar"
+      submit: "ENVIAR RSVP"
+      error_generic: "No pudimos enviar tu confirmación en este momento. Intenta de nuevo."
+      default_guest: "querido invitado"
+      accepted_message: "Gracias, %{name}. ¡Qué alegría celebrar contigo en Barranquilla!"
+      declined_message: "Gracias por avisarnos, %{name}. Te vamos a extrañar."
+    registry:
+      heading: "Lluvia de sobres"
+      left_label: "TU PRESENCIA ES NUESTRO MEJOR REGALO"
+      right_label: "LLUVIA DE SOBRES · DETALLES PRÓXIMAMENTE"
+    footer:
+      closing_line_1: "¡Estamos muy emocionados de celebrar"
+      closing_line_2: "este día tan especial contigo!"
+      love_story: "NUESTRA HISTORIA DE AMOR"
