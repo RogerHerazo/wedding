@@ -1,0 +1,548 @@
+<% content_for :title, t("wedding.meta.title") %>
+<% content_for :body_controller, "wedding" %>
+
+<!-- MASTHEAD -->
+<header class="masthead" id="top">
+  <div class="container">
+    <div class="masthead-grid">
+      <div class="masthead-col masthead-left">
+        <a href="#top" class="monogram-box" aria-label="<%= t("wedding.masthead.monogram_aria") %>">
+          <span class="monogram-text" aria-hidden="true">R &amp; R</span>
+        </a>
+      </div>
+
+      <div class="masthead-col masthead-center">
+        <a href="#wedding-weekend" class="label-upper"><%= t("wedding.masthead.date") %></a>
+        <a href="#travel" class="label-upper"><%= t("wedding.masthead.location") %></a>
+      </div>
+
+      <div class="masthead-col masthead-right">
+        <div class="label-upper"><%= t("wedding.masthead.countdown_label") %></div>
+        <div class="countdown-grid" aria-live="polite" data-wedding-target="countdown" data-target-iso="2027-07-03T15:30:00-05:00">
+          <div class="countdown-item">
+            <span class="countdown-num" id="cd-days" data-wedding-target="days">--</span>
+            <span class="countdown-unit"><%= t("wedding.masthead.days") %></span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cd-hours" data-wedding-target="hours">--</span>
+            <span class="countdown-unit"><%= t("wedding.masthead.hours") %></span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cd-min" data-wedding-target="minutes">--</span>
+            <span class="countdown-unit"><%= t("wedding.masthead.minutes") %></span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cd-sec" data-wedding-target="seconds">--</span>
+            <span class="countdown-unit"><%= t("wedding.masthead.seconds") %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="masthead-subbar masthead-col">
+      <nav class="nav-links" aria-label="<%= t("wedding.nav.aria_label") %>">
+        <a href="#our-story"><%= t("wedding.nav.story") %></a>
+        <a href="#wedding-weekend"><%= t("wedding.nav.weekend") %></a>
+        <a href="#attire"><%= t("wedding.nav.attire") %></a>
+        <a href="#travel"><%= t("wedding.nav.travel") %></a>
+        <a href="#rsvp"><%= t("wedding.nav.rsvp") %></a>
+        <a href="#registry"><%= t("wedding.nav.registry") %></a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="<%= t("wedding.masthead.lang_switch_aria") %>">
+        <%= link_to "ES",
+                    root_path(locale: nil),
+                    id: "btn-es",
+                    class: "lang-btn#{" active" if I18n.locale == :es}",
+                    aria: { current: (I18n.locale == :es ? "page" : nil) } %>
+        <%= link_to "EN",
+                    root_path(locale: :en),
+                    id: "btn-en",
+                    class: "lang-btn#{" active" if I18n.locale == :en}",
+                    aria: { current: (I18n.locale == :en ? "page" : nil) } %>
+      </div>
+    </div>
+
+    <div class="title-wrap">
+      <h1 class="page-title"><%= t("wedding.masthead.page_title") %></h1>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero-section" aria-label="<%= t("wedding.hero.aria_label") %>">
+    <div class="hero-reveal">
+      <%= image_tag "wedding/hero.jpg",
+                    alt: t("wedding.hero.image_alt"),
+                    class: "hero-img" %>
+    </div>
+    <span class="hero-name hero-name-left">ROGER</span>
+    <span class="hero-name hero-name-right">ROSSIMARI</span>
+  </section>
+
+  <!-- OUR STORY -->
+  <section class="story-section container" id="our-story">
+    <h2 class="section-heading"><%= t("wedding.story.heading") %></h2>
+
+    <div class="story-letter-grid">
+      <div class="label-upper story-label"><%= t("wedding.story.invitation_label") %></div>
+      <p class="invitation-letter"><%= t("wedding.story.invitation_text") %></p>
+    </div>
+
+    <div class="milestones-grid">
+      <article class="milestone-card">
+        <div class="photo-frame aspect-3-4 milestone-reveal" data-reveal-delay="0">
+          <%= image_tag "wedding/story-1.jpg",
+                        alt: t("wedding.story.milestones.first_hello.alt") %>
+        </div>
+        <h3 class="milestone-caption"><%= t("wedding.story.milestones.first_hello.caption") %></h3>
+      </article>
+
+      <article class="milestone-card">
+        <div class="photo-frame aspect-3-4 milestone-reveal" data-reveal-delay="120">
+          <%= image_tag "wedding/story-2.jpg",
+                        alt: t("wedding.story.milestones.first_trip.alt") %>
+        </div>
+        <h3 class="milestone-caption"><%= t("wedding.story.milestones.first_trip.caption") %></h3>
+      </article>
+
+      <article class="milestone-card">
+        <div class="photo-frame aspect-3-4 milestone-reveal" data-reveal-delay="240">
+          <%= image_tag "wedding/story-3.jpg",
+                        alt: t("wedding.story.milestones.proposal.alt") %>
+        </div>
+        <h3 class="milestone-caption"><%= t("wedding.story.milestones.proposal.caption") %></h3>
+      </article>
+    </div>
+  </section>
+
+  <!-- WEDDING WEEKEND -->
+  <section class="weekend-section container" id="wedding-weekend">
+    <h2 class="section-heading"><%= t("wedding.weekend.heading") %></h2>
+
+    <div class="timeline">
+      <!-- Jueves / Thursday -->
+      <article class="day-block">
+        <div class="timeline-hairline" aria-hidden="true"></div>
+        <div class="day-heading-row">
+          <div>
+            <h3 class="day-name"><%= t("wedding.weekend.thursday.name") %></h3>
+            <p class="day-subtitle"><%= t("wedding.weekend.thursday.subtitle") %></p>
+          </div>
+          <p class="day-date-col"><%= t("wedding.weekend.thursday.date") %></p>
+        </div>
+        <div class="day-events">
+          <div class="event-item">
+            <h4 class="event-title"><%= t("wedding.weekend.thursday.event_title") %></h4>
+            <p class="event-time"><%= t("wedding.weekend.thursday.event_time") %></p>
+            <p class="event-note"><%= t("wedding.weekend.thursday.event_note") %></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Viernes / Friday -->
+      <article class="day-block">
+        <div class="timeline-hairline" aria-hidden="true"></div>
+        <div class="day-heading-row">
+          <div>
+            <h3 class="day-name"><%= t("wedding.weekend.friday.name") %></h3>
+            <p class="day-subtitle"><%= t("wedding.weekend.friday.subtitle") %></p>
+          </div>
+          <p class="day-date-col"><%= t("wedding.weekend.friday.date") %></p>
+        </div>
+        <div class="day-events">
+          <div class="event-item event-item--full">
+            <h4 class="event-title"><%= t("wedding.weekend.friday.event_title") %></h4>
+            <p class="event-time"><%= t("wedding.weekend.friday.event_time") %></p>
+            <p class="event-note"><%= t("wedding.weekend.friday.event_note") %></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sábado / Saturday -->
+      <article class="day-block">
+        <div class="timeline-hairline" aria-hidden="true"></div>
+        <div class="day-heading-row">
+          <div>
+            <h3 class="day-name"><%= t("wedding.weekend.saturday.name") %></h3>
+            <p class="day-subtitle"><%= t("wedding.weekend.saturday.subtitle") %></p>
+          </div>
+          <p class="day-date-col"><%= t("wedding.weekend.saturday.date") %></p>
+        </div>
+        <div class="day-events">
+          <!-- Ceremonia religiosa -->
+          <div class="event-item">
+            <h4 class="event-title"><%= t("wedding.weekend.saturday.ceremony_title") %></h4>
+            <p class="event-time"><%= t("wedding.weekend.saturday.ceremony_time") %></p>
+            <p class="event-note"><%= t("wedding.weekend.saturday.ceremony_note") %></p>
+
+            <div class="map-block">
+              <button type="button" class="map-label" data-action="wedding#toggleMap" data-map-target-id="map-torcoroma" aria-expanded="true" aria-controls="map-torcoroma">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"></path>
+                  <circle cx="12" cy="10" r="2.5"></circle>
+                </svg>
+                <span><%= t("wedding.weekend.saturday.ceremony_map_label") %></span>
+              </button>
+              <div class="map-card" id="map-torcoroma">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d549.5072552586194!2d-74.8173086202995!3d11.005425319022182!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef42da8cf89b357%3A0x70a175ae8760975a!2sParroquia%20Nuestra%20Se%C3%B1ora%20de%20las%20Gracias%20de%20Torcoroma!5e0!3m2!1ses!2sco!4v1797993039616!5m2!1ses!2sco"
+                  title="<%= t("wedding.weekend.saturday.ceremony_map_title") %>"
+                  loading="lazy"
+                  allowfullscreen
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+                <a
+                  class="map-btn"
+                  href="https://maps.app.goo.gl/p49JYpc8MsFBraPx7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span><%= t("wedding.weekend.view_map") %></span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="9 7 17 7 17 15"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cóctel y Recepción -->
+          <div class="event-item">
+            <h4 class="event-title"><%= t("wedding.weekend.saturday.reception_title") %></h4>
+            <p class="event-time"><%= t("wedding.weekend.saturday.reception_time") %></p>
+            <p class="event-note"><%= t("wedding.weekend.saturday.reception_note") %></p>
+
+            <div class="map-block">
+              <button type="button" class="map-label" data-action="wedding#toggleMap" data-map-target-id="map-hotel" aria-expanded="true" aria-controls="map-hotel">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"></path>
+                  <circle cx="12" cy="10" r="2.5"></circle>
+                </svg>
+                <span><%= t("wedding.weekend.saturday.reception_map_label") %></span>
+              </button>
+              <div class="map-card" id="map-hotel">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6675.386259775304!2d-74.80819078760192!3d11.001169154958934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef42d0a2bb10767%3A0x7d1cbb44a2669847!2sCountry%20International%20Hotel!5e0!3m2!1ses!2sco!4v1797992857770!5m2!1ses!2sco"
+                  title="<%= t("wedding.weekend.saturday.reception_map_title") %>"
+                  loading="lazy"
+                  allowfullscreen
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+                <a
+                  class="map-btn"
+                  href="https://www.google.com/maps/place/Country+International+Hotel/@11.0011692,-74.8081908,17z/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span><%= t("wedding.weekend.view_map") %></span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="9 7 17 7 17 15"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cena y Fiesta -->
+          <div class="event-item event-item--full">
+            <h4 class="event-title"><%= t("wedding.weekend.saturday.dinner_title") %></h4>
+            <p class="event-time"><%= t("wedding.weekend.saturday.dinner_time") %></p>
+            <p class="event-note"><%= t("wedding.weekend.saturday.dinner_note") %></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Domingo / Sunday -->
+      <article class="day-block">
+        <div class="timeline-hairline" aria-hidden="true"></div>
+        <div class="day-heading-row">
+          <div>
+            <h3 class="day-name"><%= t("wedding.weekend.sunday.name") %></h3>
+            <p class="day-subtitle"><%= t("wedding.weekend.sunday.subtitle") %></p>
+          </div>
+          <p class="day-date-col"><%= t("wedding.weekend.sunday.date") %></p>
+        </div>
+        <div class="day-events">
+          <div class="event-item event-item--full">
+            <h4 class="event-title"><%= t("wedding.weekend.sunday.event_title") %></h4>
+            <p class="event-time"><%= t("wedding.weekend.sunday.event_time") %></p>
+            <p class="event-note"><%= t("wedding.weekend.sunday.event_note") %></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lunes festivo / Holiday Monday -->
+      <article class="day-block">
+        <div class="timeline-hairline" aria-hidden="true"></div>
+        <div class="day-heading-row">
+          <div>
+            <h3 class="day-name"><%= t("wedding.weekend.monday.name") %></h3>
+            <p class="day-subtitle"><%= t("wedding.weekend.monday.subtitle") %></p>
+          </div>
+          <p class="day-date-col"><%= t("wedding.weekend.monday.date") %></p>
+        </div>
+        <div class="day-events">
+          <div class="event-item event-item--full">
+            <h4 class="event-title"><%= t("wedding.weekend.monday.event_title") %></h4>
+            <p class="event-time"><%= t("wedding.weekend.monday.event_time") %></p>
+            <p class="event-note"><%= t("wedding.weekend.monday.event_note") %></p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ATTIRE -->
+  <section class="attire-section container" id="attire">
+    <h2 class="section-heading"><%= t("wedding.attire.heading") %></h2>
+
+    <div class="attire-top">
+      <div>
+        <div class="label-upper"><%= t("wedding.attire.palette_label") %></div>
+        <div class="palette-strip" aria-label="<%= t("wedding.attire.palette_aria") %>">
+          <div class="swatch" style="background-color:#ffffff" data-swatch-delay="0" title="#ffffff"></div>
+          <div class="swatch" style="background-color:#f5f5dc" data-swatch-delay="40" title="#f5f5dc"></div>
+          <div class="swatch" style="background-color:#e8eac3" data-swatch-delay="80" title="#e8eac3"></div>
+          <div class="swatch" style="background-color:#dce6e8" data-swatch-delay="120" title="#dce6e8"></div>
+          <div class="swatch" style="background-color:#c4c4c4" data-swatch-delay="160" title="#c4c4c4"></div>
+          <div class="swatch" style="background-color:#686868" data-swatch-delay="200" title="#686868"></div>
+          <div class="swatch" style="background-color:#242424" data-swatch-delay="240" title="#242424"></div>
+          <div class="swatch" style="background-color:#254446" data-swatch-delay="280" title="#254446"></div>
+          <div class="swatch" style="background-color:#c2b281" data-swatch-delay="320" title="#c2b281"></div>
+          <div class="swatch" style="background-color:#5c4433" data-swatch-delay="360" title="#5c4433"></div>
+          <div class="swatch" style="background-color:#356773" data-swatch-delay="400" title="#356773"></div>
+          <div class="swatch" style="background-color:#898779" data-swatch-delay="440" title="#898779"></div>
+        </div>
+      </div>
+
+      <p class="attire-copy"><%= t("wedding.attire.copy") %></p>
+    </div>
+
+    <div class="moodboards-grid">
+      <div class="moodboard-item">
+        <div class="photo-frame aspect-4-3 hover-zoom">
+          <img
+            src="https://tryjuice.ai/api/photos/5fa4e79c-67fb-4983-b1f4-a182a8612fe2/4.jpg"
+            data-img="4"
+            alt="<%= t("wedding.attire.women_alt") %>"
+          >
+        </div>
+        <div class="moodboard-link-wrap">
+          <a href="#attire" class="editorial-link"><%= t("wedding.attire.women_label") %></a>
+        </div>
+      </div>
+
+      <div class="moodboard-item">
+        <div class="photo-frame aspect-4-3 hover-zoom">
+          <img
+            src="https://tryjuice.ai/api/photos/5fa4e79c-67fb-4983-b1f4-a182a8612fe2/5.jpg"
+            data-img="5"
+            alt="<%= t("wedding.attire.men_alt") %>"
+          >
+        </div>
+        <div class="moodboard-link-wrap">
+          <a href="#attire" class="editorial-link"><%= t("wedding.attire.men_label") %></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAVEL -->
+  <section class="travel-section container" id="travel">
+    <h2 class="section-heading"><%= t("wedding.travel.heading") %></h2>
+
+    <p class="travel-intro"><%= t("wedding.travel.intro") %></p>
+
+    <div class="hotels-grid">
+      <article class="hotel-card">
+        <div class="photo-frame aspect-3-4 hotel-map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6675.386259775304!2d-74.80819078760192!3d11.001169154958934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef42d0a2bb10767%3A0x7d1cbb44a2669847!2sCountry%20International%20Hotel!5e0!3m2!1ses!2sco!4v1797992857770!5m2!1ses!2sco"
+            title="<%= t("wedding.travel.hotels.country_international.map_title") %>"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+        <h3 class="hotel-name"><%= t("wedding.travel.hotels.country_international.name") %></h3>
+        <p class="hotel-desc"><%= t("wedding.travel.hotels.country_international.description") %></p>
+        <div class="hotel-link-wrap">
+          <a href="https://www.countryinthotel.com" target="_blank" rel="noopener noreferrer" class="editorial-link"><%= t("wedding.travel.book_stay") %></a>
+          <a href="https://www.google.com/maps/place/Country+International+Hotel/@11.0011692,-74.8081908,17z/" target="_blank" rel="noopener noreferrer" class="editorial-link"><%= t("wedding.travel.view_map") %></a>
+        </div>
+      </article>
+
+      <article class="hotel-card">
+        <div class="photo-frame aspect-3-4 hotel-map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.4500234354123!2d-74.80582138760172!3d11.004822954890527!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef42d98d2979613%3A0xbe565730797e4fc2!2sESTELAR%20en%20Alto%20Prado%20Hotel!5e0!3m2!1ses!2sco!4v1797992990305!5m2!1ses!2sco"
+            title="<%= t("wedding.travel.hotels.estelar.map_title") %>"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+        <h3 class="hotel-name"><%= t("wedding.travel.hotels.estelar.name") %></h3>
+        <p class="hotel-desc"><%= t("wedding.travel.hotels.estelar.description") %></p>
+        <div class="hotel-link-wrap">
+          <a href="https://www.estelarenaltoprado.com/" target="_blank" rel="noopener noreferrer" class="editorial-link"><%= t("wedding.travel.book_stay") %></a>
+          <a href="https://www.google.com/maps/place/ESTELAR+en+Alto+Prado+Hotel/@11.004823,-74.8058214,17z/" target="_blank" rel="noopener noreferrer" class="editorial-link"><%= t("wedding.travel.view_map") %></a>
+        </div>
+      </article>
+
+      <article class="hotel-card">
+        <div class="photo-frame aspect-3-4 hotel-map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5538.688230868691!2d-74.80351828183238!3d11.00526947295989!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef42d03438ee975%3A0x61f481e8c297ef10!2sHotel%20NH%20Collection%20Barranquilla%20Smartsuites%20Royal!5e0!3m2!1ses!2sco!4v1797993020213!5m2!1ses!2sco"
+            title="<%= t("wedding.travel.hotels.nh_collection.map_title") %>"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+        <h3 class="hotel-name"><%= t("wedding.travel.hotels.nh_collection.name") %></h3>
+        <p class="hotel-desc"><%= t("wedding.travel.hotels.nh_collection.description") %></p>
+        <div class="hotel-link-wrap">
+          <a href="https://www.nh-hotels.com/en/hotel/nh-collection-barranquilla-smartsuites-royal" target="_blank" rel="noopener noreferrer" class="editorial-link"><%= t("wedding.travel.book_stay") %></a>
+          <a href="https://www.google.com/maps/place/Hotel+NH+Collection+Barranquilla+Smartsuites+Royal/@11.0052695,-74.8035183,17z/" target="_blank" rel="noopener noreferrer" class="editorial-link"><%= t("wedding.travel.view_map") %></a>
+        </div>
+      </article>
+    </div>
+
+    <!-- 5-Column Arrival Guide -->
+    <div class="arrival-guide">
+      <div class="arrival-col">
+        <svg class="arrival-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v18"></path>
+          <path d="M4 11l8-2 8 2"></path>
+          <path d="M9 19l3-1.5 3 1.5"></path>
+          <line x1="9" y1="4" x2="15" y2="4"></line>
+        </svg>
+        <h3 class="label-upper arrival-heading"><%= t("wedding.travel.arrival.plane.title") %></h3>
+        <p class="arrival-text"><%= t("wedding.travel.arrival.plane.text") %></p>
+      </div>
+
+      <div class="arrival-col">
+        <svg class="arrival-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 5h6l1 3H8l1-3z"></path>
+          <path d="M5 11l2-3h10l2 3v6H5v-6z"></path>
+          <circle cx="8" cy="17" r="1.5"></circle>
+          <circle cx="16" cy="17" r="1.5"></circle>
+          <line x1="5" y1="13" x2="19" y2="13"></line>
+        </svg>
+        <h3 class="label-upper arrival-heading"><%= t("wedding.travel.arrival.taxi.title") %></h3>
+        <p class="arrival-text"><%= t("wedding.travel.arrival.taxi.text") %></p>
+      </div>
+
+      <div class="arrival-col">
+        <svg class="arrival-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 12l2.5-4.5h11L20 12v5H4v-5z"></path>
+          <circle cx="7.5" cy="17" r="1.5"></circle>
+          <circle cx="16.5" cy="17" r="1.5"></circle>
+          <line x1="4" y1="13" x2="20" y2="13"></line>
+        </svg>
+        <h3 class="label-upper arrival-heading"><%= t("wedding.travel.arrival.car.title") %></h3>
+        <p class="arrival-text"><%= t("wedding.travel.arrival.car.text") %></p>
+      </div>
+
+      <div class="arrival-col">
+        <svg class="arrival-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="4.5" r="1.8"></circle>
+          <path d="M12 7.5v5l3 3.5"></path>
+          <path d="M12 12.5l-2.5 5.5"></path>
+          <path d="M9 10l3-2 3 2"></path>
+        </svg>
+        <h3 class="label-upper arrival-heading"><%= t("wedding.travel.arrival.foot.title") %></h3>
+        <p class="arrival-text"><%= t("wedding.travel.arrival.foot.text") %></p>
+      </div>
+
+      <div class="arrival-col">
+        <svg class="arrival-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v11"></path>
+          <path d="M12 5l6 9H12"></path>
+          <path d="M12 8l-5 6h5"></path>
+          <path d="M4 17h16l-2 3H6l-2-3z"></path>
+        </svg>
+        <h3 class="label-upper arrival-heading"><%= t("wedding.travel.arrival.coast.title") %></h3>
+        <p class="arrival-text"><%= t("wedding.travel.arrival.coast.text") %></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp-section container" id="rsvp">
+    <button type="button" class="rsvp-trigger" id="rsvp-toggle" aria-expanded="<%= flash[:notice].present? || @rsvp.errors.any? %>" aria-controls="rsvp-drawer" data-wedding-target="rsvpToggle" data-action="wedding#toggleRsvp">
+      <span class="rsvp-word" id="rsvp-word">RSVP</span>
+    </button>
+
+    <div class="rsvp-signature" id="rsvp-signature">
+      <div class="monogram-box" aria-label="<%= t("wedding.rsvp.monogram_aria") %>">
+        <span class="monogram-text" aria-hidden="true">R &amp; R</span>
+      </div>
+    </div>
+
+    <div>
+      <a href="#registry" class="label-upper rsvp-scroll-note"><%= t("wedding.rsvp.scroll_continue") %></a>
+    </div>
+
+    <!-- Expandable Editorial RSVP Form -->
+    <div class="rsvp-drawer<%= " open" if flash[:notice].present? || @rsvp.errors.any? %>" id="rsvp-drawer" data-wedding-target="rsvpDrawer">
+      <div class="label-upper"><%= t("wedding.rsvp.heading") %></div>
+      <%= form_with model: @rsvp, url: rsvps_path, id: "rsvp-form", data: { wedding_target: "rsvpForm", action: "submit->wedding#submitRsvp" } do |f| %>
+        <div class="rsvp-form-grid">
+          <div class="rsvp-field">
+            <%= f.label :guest_name, t("wedding.rsvp.name_label"), for: "guest-name", class: "label-upper" %>
+            <%= f.text_field :guest_name, id: "guest-name", class: "rsvp-input", placeholder: t("wedding.rsvp.name_placeholder"), required: true %>
+          </div>
+          <div class="rsvp-field">
+            <%= f.label :attending, t("wedding.rsvp.attendance_label"), for: "guest-attend", class: "label-upper" %>
+            <%= f.select :attending,
+                         [ [ t("wedding.rsvp.attendance_yes"), true ],
+                           [ t("wedding.rsvp.attendance_no"), false ] ],
+                         {},
+                         id: "guest-attend",
+                         class: "rsvp-select" %>
+          </div>
+          <div class="rsvp-field">
+            <%= f.label :dietary_notes, t("wedding.rsvp.dietary_label"), for: "guest-diet", class: "label-upper" %>
+            <%= f.text_field :dietary_notes, id: "guest-diet", class: "rsvp-input", placeholder: t("wedding.rsvp.dietary_placeholder") %>
+          </div>
+          <div class="rsvp-field">
+            <%= f.label :song_request, t("wedding.rsvp.song_label"), for: "guest-song", class: "label-upper" %>
+            <%= f.text_field :song_request, id: "guest-song", class: "rsvp-input", placeholder: t("wedding.rsvp.song_placeholder") %>
+          </div>
+        </div>
+        <div class="rsvp-submit-row">
+          <button type="submit" class="editorial-link" data-wedding-target="rsvpSubmit"><%= t("wedding.rsvp.submit") %></button>
+          <div class="rsvp-status" id="rsvp-status" aria-live="polite" data-wedding-target="rsvpStatus">
+            <%= flash[:notice] || @rsvp.errors.full_messages.to_sentence %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <!-- REGISTRY / GIFTS -->
+  <section class="registry-section container" id="registry">
+    <h2 class="section-heading"><%= t("wedding.registry.heading") %></h2>
+
+    <div class="registry-row">
+      <a href="#rsvp" class="label-upper"><%= t("wedding.registry.left_label") %></a>
+      <a href="#registry" class="registry-half-link"><%= t("wedding.registry.right_label") %></a>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer container">
+  <div class="footer-inner">
+    <p class="closing-line">
+      <%= t("wedding.footer.closing_line_1") %><br><%= t("wedding.footer.closing_line_2") %>
+    </p>
+    <a href="#our-story" class="editorial-link"><%= t("wedding.footer.love_story") %></a>
+  </div>
+</footer>
