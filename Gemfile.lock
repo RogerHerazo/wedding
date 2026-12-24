@@ -106,6 +106,8 @@ GEM
     debug (1.13.3)
       irb (~> 1.17)
       reline (>= 0.3.8)
+    dockerfile-rails (1.7.10)
+      rails (>= 3.0.0)
     dotenv (3.2.0)
     drb (2.3.1)
     ed25519 (1.4.0)
@@ -393,6 +395,7 @@ DEPENDENCIES
   bundler-audit
   capybara
   debug
+  dockerfile-rails (>= 1.7)
   importmap-rails
   jbuilder
   kamal

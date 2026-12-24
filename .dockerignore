@@ -49,3 +49,7 @@
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
+
+# Ignore raw source photos and design exports
+/assets/images/
+/18863749947469824-juice-1.html
