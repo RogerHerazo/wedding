@@ -1,11 +1,13 @@
 attending_guest:
   guest_name: Camila y Andrés
+  email: camila@example.com
   attending: true
   dietary_notes: Sin mariscos
   song_request: La Rebelión
 
 declined_guest:
   guest_name: Carlos Mendoza
+  email: carlos@example.com
   attending: false
   dietary_notes: ""
   song_request: ""

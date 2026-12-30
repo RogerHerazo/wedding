@@ -970,6 +970,18 @@ button {
   color: var(--ink);
 }
 
+.rsvp-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  text-align: right;
+}
+
+.rsvp-whatsapp-fallback[hidden] {
+  display: none;
+}
+
 /* Registry */
 .registry-section {
   padding-top: 150px;

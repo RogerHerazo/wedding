@@ -22,7 +22,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body<% if content_for?(:body_controller) %> data-controller="<%= yield(:body_controller) %>" data-wedding-error-message-value="<%= t("wedding.rsvp.error_generic") %>"<% end %>>
+  <body<% if content_for?(:body_controller) %> data-controller="<%= yield(:body_controller) %>" data-wedding-error-message-value="<%= t("wedding.rsvp.error_generic") %>" data-wedding-whatsapp-enabled-value="<%= rsvp_whatsapp_enabled? %>"<% end %>>
     <%= yield %>
   </body>
 </html>

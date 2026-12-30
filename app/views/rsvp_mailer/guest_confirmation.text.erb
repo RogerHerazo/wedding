@@ -1,0 +1,20 @@
+<%= t(@rsvp.attending? ? "wedding.mailer.guest_confirmation.accepted_heading" : "wedding.mailer.guest_confirmation.declined_heading") %>
+
+<%= t(@rsvp.attending? ? "wedding.mailer.guest_confirmation.accepted_body" : "wedding.mailer.guest_confirmation.declined_body", name: @rsvp.guest_name) %>
+
+<%= t("wedding.mailer.guest_confirmation.summary_label") %>
+- <%= t("wedding.rsvp.name_label") %>: <%= @rsvp.guest_name %>
+- <%= t("wedding.rsvp.attendance_label") %>: <%= t(@rsvp.attending? ? "wedding.rsvp.attendance_yes" : "wedding.rsvp.attendance_no") %>
+<% if @rsvp.dietary_notes.present? %>- <%= t("wedding.rsvp.dietary_label") %>: <%= @rsvp.dietary_notes %>
+<% end %><% if @rsvp.song_request.present? %>- <%= t("wedding.rsvp.song_label") %>: <%= @rsvp.song_request %>
+<% end %>
+<% if @rsvp.attending? %>
+<%= t("wedding.mailer.guest_confirmation.schedule_label") %>
+- <%= t("wedding.mailer.guest_confirmation.ceremony_line") %>
+  https://maps.app.goo.gl/p49JYpc8MsFBraPx7
+- <%= t("wedding.mailer.guest_confirmation.reception_line") %>
+  https://www.google.com/maps/place/Country+International+Hotel/@11.0011692,-74.8081908,17z/
+<% end %>
+https://rossiyroger.com<%= I18n.locale == :en ? "/en" : "" %>
+
+<%= t("wedding.mailer.reply_hint") %>

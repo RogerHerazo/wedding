@@ -10,6 +10,7 @@ en:
     attributes:
       rsvp:
         guest_name: "Guest name"
+        email: "Email"
         attending: "Attendance"
         dietary_notes: "Dietary notes"
         song_request: "Song request"
@@ -163,6 +164,8 @@ en:
       heading: "CONFIRM YOUR ATTENDANCE"
       name_label: "Full Name"
       name_placeholder: "e.g. Camila & Andrés"
+      email_label: "Email Address"
+      email_placeholder: "you@example.com"
       attendance_label: "Attendance"
       attendance_yes: "Joyfully Accepts"
       attendance_no: "Regretfully Declines"
@@ -175,6 +178,18 @@ en:
       default_guest: "dear guest"
       accepted_message: "Thank you, %{name}. We cannot wait to celebrate with you in Barranquilla."
       declined_message: "Thank you for letting us know, %{name}. You will be missed."
+      open_whatsapp: "OPEN IN WHATSAPP"
+      whatsapp:
+        accepted_intro: |-
+          Hi Rossimari & Roger!
+          I'm confirming my RSVP for your wedding on July 3, 2027 in Barranquilla.
+        declined_intro: |-
+          Hi Rossimari & Roger!
+          Thank you so much for inviting me to your wedding on July 3, 2027 in Barranquilla. Regretfully I won't be able to attend, but I'm wishing you both all the happiness.
+        name_line: "• Name: %{value}"
+        attendance_line: "• Attendance: %{value}"
+        dietary_line: "• Dietary notes: %{value}"
+        song_line: "• Song request: %{value}"
     registry:
       heading: "Gifts & Registry"
       left_label: "YOUR PRESENCE IS OUR GREATEST GIFT"
@@ -183,3 +198,28 @@ en:
       closing_line_1: "We are so excited to celebrate"
       closing_line_2: "this special day with you!"
       love_story: "OUR LOVE STORY"
+    mailer:
+      header_date: "JULY 3, 2027 · BARRANQUILLA, COLOMBIA"
+      footer_note: "Rossimari & Roger · rossiyroger.com"
+      reply_hint: "Need to update your RSVP? Just reply directly to this email."
+      guest_confirmation:
+        accepted_subject: "RSVP Confirmed — Rossimari & Roger · July 3, 2027"
+        declined_subject: "Thank You for Letting Us Know — Rossimari & Roger"
+        accepted_heading: "We can't wait to celebrate with you!"
+        declined_heading: "Thank you for letting us know"
+        accepted_body: "Hi %{name}, we have received your RSVP for our wedding in Barranquilla. Here is a summary of your response along with the key details for the big day."
+        declined_body: "Hi %{name}, we have received your response. You will be missed in Barranquilla, and we truly appreciate you letting us know."
+        summary_label: "YOUR RSVP SUMMARY"
+        schedule_label: "THE BIG DAY · SATURDAY, JULY 3, 2027"
+        ceremony_line: "3:30 PM — Wedding Ceremony · Iglesia La Torcoroma (Calle 84 #51-45, Alto Prado)"
+        reception_line: "6:00 PM — Cocktail & Reception · Hotel Country International (Carrera 52 #75-30, Alto Prado)"
+        visit_site: "VIEW ALL DETAILS AT ROSSIYROGER.COM"
+        view_church_map: "Church map"
+        view_reception_map: "Reception map"
+      couple_notification:
+        subject: "New RSVP: %{name} — %{status}"
+        heading: "New RSVP received"
+        details_label: "GUEST DETAILS"
+        totals_label: "CURRENT TOTALS"
+        totals_summary: "%{attending} attending · %{declined} declined · %{total} total responses"
+        reply_directly: "Reply directly to this email to message %{name}."

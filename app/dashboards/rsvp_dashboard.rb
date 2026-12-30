@@ -4,6 +4,7 @@ class RsvpDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     guest_name: Field::String,
+    email: Field::Email,
     attending: Field::Boolean,
     dietary_notes: Field::Text,
     song_request: Field::String,
@@ -13,6 +14,7 @@ class RsvpDashboard < Administrate::BaseDashboard
 
   COLLECTION_ATTRIBUTES = %i[
     guest_name
+    email
     attending
     dietary_notes
     song_request
@@ -22,6 +24,7 @@ class RsvpDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     id
     guest_name
+    email
     attending
     dietary_notes
     song_request
@@ -31,6 +34,7 @@ class RsvpDashboard < Administrate::BaseDashboard
 
   FORM_ATTRIBUTES = %i[
     guest_name
+    email
     attending
     dietary_notes
     song_request

@@ -1,13 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <style>
-      /* Email styles need to be inline */
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
   </head>
 
-  <body>
-    <%= yield %>
+  <body style="margin:0;padding:0;background-color:#f7f7eb;color:#17180f;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f7f7eb;">
+      <tr>
+        <td align="center" style="padding:36px 20px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background-color:#f7f7eb;border-top:1px solid #17180f;border-bottom:1px solid #17180f;">
+            <tr>
+              <td style="padding:28px 0 22px;border-bottom:1px solid #dedfd2;">
+                <div style="font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:32px;letter-spacing:-0.5px;color:#17180f;">
+                  Rossimari &amp; Roger
+                </div>
+                <div style="margin-top:6px;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:15px;letter-spacing:1.2px;text-transform:uppercase;color:#929485;">
+                  <%= t("wedding.mailer.header_date") %>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:32px 0;">
+                <%= yield %>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:20px 0 24px;border-top:1px solid #dedfd2;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#929485;">
+                <%= t("wedding.mailer.footer_note") %>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
   </body>
 </html>

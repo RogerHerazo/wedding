@@ -1,0 +1,64 @@
+<h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:34px;line-height:38px;font-weight:400;letter-spacing:-0.5px;color:#17180f;">
+  <%= t(@rsvp.attending? ? "wedding.mailer.guest_confirmation.accepted_heading" : "wedding.mailer.guest_confirmation.declined_heading") %>
+</h1>
+
+<p style="margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17180f;">
+  <%= t(@rsvp.attending? ? "wedding.mailer.guest_confirmation.accepted_body" : "wedding.mailer.guest_confirmation.declined_body", name: @rsvp.guest_name) %>
+</p>
+
+<div style="padding:20px 0;border-top:1px solid #17180f;border-bottom:1px solid #dedfd2;">
+  <div style="margin-bottom:14px;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:14px;letter-spacing:1.2px;text-transform:uppercase;color:#929485;">
+    <%= t("wedding.mailer.guest_confirmation.summary_label") %>
+  </div>
+
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#17180f;">
+    <tr>
+      <td style="padding:4px 0;color:#929485;width:42%;"><%= t("wedding.rsvp.name_label") %></td>
+      <td style="padding:4px 0;font-weight:700;"><%= @rsvp.guest_name %></td>
+    </tr>
+    <tr>
+      <td style="padding:4px 0;color:#929485;"><%= t("wedding.rsvp.attendance_label") %></td>
+      <td style="padding:4px 0;"><%= t(@rsvp.attending? ? "wedding.rsvp.attendance_yes" : "wedding.rsvp.attendance_no") %></td>
+    </tr>
+    <% if @rsvp.dietary_notes.present? %>
+      <tr>
+        <td style="padding:4px 0;color:#929485;"><%= t("wedding.rsvp.dietary_label") %></td>
+        <td style="padding:4px 0;"><%= @rsvp.dietary_notes %></td>
+      </tr>
+    <% end %>
+    <% if @rsvp.song_request.present? %>
+      <tr>
+        <td style="padding:4px 0;color:#929485;"><%= t("wedding.rsvp.song_label") %></td>
+        <td style="padding:4px 0;"><%= @rsvp.song_request %></td>
+      </tr>
+    <% end %>
+  </table>
+</div>
+
+<% if @rsvp.attending? %>
+  <div style="padding:24px 0;border-bottom:1px solid #dedfd2;">
+    <div style="margin-bottom:12px;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:14px;letter-spacing:1.2px;text-transform:uppercase;color:#929485;">
+      <%= t("wedding.mailer.guest_confirmation.schedule_label") %>
+    </div>
+
+    <p style="margin:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#17180f;">
+      <%= t("wedding.mailer.guest_confirmation.ceremony_line") %><br>
+      <a href="https://maps.app.goo.gl/p49JYpc8MsFBraPx7" style="color:#17180f;text-decoration:underline;font-size:13px;"><%= t("wedding.mailer.guest_confirmation.view_church_map") %></a>
+    </p>
+
+    <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#17180f;">
+      <%= t("wedding.mailer.guest_confirmation.reception_line") %><br>
+      <a href="https://www.google.com/maps/place/Country+International+Hotel/@11.0011692,-74.8081908,17z/" style="color:#17180f;text-decoration:underline;font-size:13px;"><%= t("wedding.mailer.guest_confirmation.view_reception_map") %></a>
+    </p>
+  </div>
+<% end %>
+
+<div style="padding-top:24px;">
+  <a href="https://rossiyroger.com<%= I18n.locale == :en ? "/en" : "" %>" style="display:inline-block;padding-bottom:4px;border-bottom:1px solid #17180f;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#17180f;text-decoration:none;">
+    <%= t("wedding.mailer.guest_confirmation.visit_site") %>
+  </a>
+</div>
+
+<p style="margin:24px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#929485;">
+  <%= t("wedding.mailer.reply_hint") %>
+</p>

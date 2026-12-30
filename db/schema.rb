@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_005713) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_171921) do
   create_table "rsvps", force: :cascade do |t|
     t.string "guest_name", null: false
     t.boolean "attending", default: true, null: false
@@ -18,6 +18,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_005713) do
     t.string "song_request"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "email"
   end
 
   create_table "sessions", force: :cascade do |t|

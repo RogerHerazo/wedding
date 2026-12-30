@@ -499,6 +499,10 @@
             <%= f.text_field :guest_name, id: "guest-name", class: "rsvp-input", placeholder: t("wedding.rsvp.name_placeholder"), required: true %>
           </div>
           <div class="rsvp-field">
+            <%= f.label :email, t("wedding.rsvp.email_label"), for: "guest-email", class: "label-upper" %>
+            <%= f.email_field :email, id: "guest-email", class: "rsvp-input", placeholder: t("wedding.rsvp.email_placeholder"), required: true, autocomplete: "email" %>
+          </div>
+          <div class="rsvp-field">
             <%= f.label :attending, t("wedding.rsvp.attendance_label"), for: "guest-attend", class: "label-upper" %>
             <%= f.select :attending,
                          [ [ t("wedding.rsvp.attendance_yes"), true ],
@@ -511,15 +515,24 @@
             <%= f.label :dietary_notes, t("wedding.rsvp.dietary_label"), for: "guest-diet", class: "label-upper" %>
             <%= f.text_field :dietary_notes, id: "guest-diet", class: "rsvp-input", placeholder: t("wedding.rsvp.dietary_placeholder") %>
           </div>
-          <div class="rsvp-field">
+          <div class="rsvp-field full">
             <%= f.label :song_request, t("wedding.rsvp.song_label"), for: "guest-song", class: "label-upper" %>
             <%= f.text_field :song_request, id: "guest-song", class: "rsvp-input", placeholder: t("wedding.rsvp.song_placeholder") %>
           </div>
         </div>
         <div class="rsvp-submit-row">
           <button type="submit" class="editorial-link" data-wedding-target="rsvpSubmit"><%= t("wedding.rsvp.submit") %></button>
-          <div class="rsvp-status" id="rsvp-status" aria-live="polite" data-wedding-target="rsvpStatus">
-            <%= flash[:notice] || @rsvp.errors.full_messages.to_sentence %>
+          <div class="rsvp-feedback">
+            <div class="rsvp-status" id="rsvp-status" aria-live="polite" data-wedding-target="rsvpStatus">
+              <%= flash[:notice] || @rsvp.errors.full_messages.to_sentence %>
+            </div>
+            <a href="<%= flash[:whatsapp_url] || "#" %>"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="editorial-link rsvp-whatsapp-fallback"
+               id="rsvp-whatsapp-fallback"
+               data-wedding-target="rsvpWhatsappFallback"
+               <%= "hidden" unless flash[:whatsapp_url].present? %>><%= t("wedding.rsvp.open_whatsapp") %></a>
           </div>
         </div>
       <% end %>

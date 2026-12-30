@@ -11,11 +11,13 @@ export default class extends Controller {
     "rsvpDrawer",
     "rsvpForm",
     "rsvpStatus",
-    "rsvpSubmit"
+    "rsvpSubmit",
+    "rsvpWhatsappFallback"
   ]
 
   static values = {
-    errorMessage: String
+    errorMessage: String,
+    whatsappEnabled: { type: Boolean, default: false }
   }
 
   connect() {
@@ -174,6 +176,10 @@ export default class extends Controller {
     const form = this.rsvpFormTarget
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content
     if (this.hasRsvpSubmitTarget) this.rsvpSubmitTarget.disabled = true
+    if (this.hasRsvpWhatsappFallbackTarget) this.rsvpWhatsappFallbackTarget.hidden = true
+
+    // Open synchronously on user submit only when WhatsApp flow is enabled
+    const waWindow = this.whatsappEnabledValue ? window.open("", "_blank") : null
 
     try {
       const response = await fetch(form.action, {
@@ -189,10 +195,24 @@ export default class extends Controller {
       if (response.ok) {
         this.rsvpStatusTarget.textContent = data.message
         form.reset()
+
+        if (data.whatsapp_url) {
+          if (waWindow && !waWindow.closed) {
+            waWindow.opener = null
+            waWindow.location.href = data.whatsapp_url
+          } else if (this.hasRsvpWhatsappFallbackTarget) {
+            this.rsvpWhatsappFallbackTarget.href = data.whatsapp_url
+            this.rsvpWhatsappFallbackTarget.hidden = false
+          }
+        } else if (waWindow && !waWindow.closed) {
+          waWindow.close()
+        }
       } else {
+        if (waWindow && !waWindow.closed) waWindow.close()
         this.rsvpStatusTarget.textContent = (data.errors || [this.errorMessageValue]).join(", ")
       }
     } catch (_error) {
+      if (waWindow && !waWindow.closed) waWindow.close()
       this.rsvpStatusTarget.textContent = this.errorMessageValue
     } finally {
       if (this.hasRsvpSubmitTarget) this.rsvpSubmitTarget.disabled = false

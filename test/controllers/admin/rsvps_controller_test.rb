@@ -65,6 +65,7 @@ module Admin
         post admin_rsvps_path, params: {
           rsvp: {
             guest_name: "María López",
+            email: "maria@example.com",
             attending: true,
             dietary_notes: "Vegetariana",
             song_request: "La Gota Fría"

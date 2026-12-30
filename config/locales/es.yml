@@ -35,6 +35,7 @@ es:
     attributes:
       rsvp:
         guest_name: "El nombre completo"
+        email: "El correo electrónico"
         attending: "La asistencia"
         dietary_notes: "Las restricciones alimentarias"
         song_request: "La canción"
@@ -197,6 +198,8 @@ es:
       heading: "CONFIRMA TU ASISTENCIA"
       name_label: "Nombre completo"
       name_placeholder: "Ej. Camila y Andrés"
+      email_label: "Correo electrónico"
+      email_placeholder: "tu@correo.com"
       attendance_label: "Asistencia"
       attendance_yes: "Confirmo con alegría"
       attendance_no: "Lamentablemente no podré asistir"
@@ -209,6 +212,18 @@ es:
       default_guest: "querido invitado"
       accepted_message: "Gracias, %{name}. ¡Qué alegría celebrar contigo en Barranquilla!"
       declined_message: "Gracias por avisarnos, %{name}. Te vamos a extrañar."
+      open_whatsapp: "ABRIR EN WHATSAPP"
+      whatsapp:
+        accepted_intro: |-
+          ¡Hola Rossimari y Roger!
+          Confirmo mi asistencia a su boda el 3 de julio de 2027 en Barranquilla.
+        declined_intro: |-
+          ¡Hola Rossimari y Roger!
+          Gracias por la invitación a su boda el 3 de julio de 2027 en Barranquilla. Lamentablemente no podré asistir, pero les deseo toda la felicidad del mundo.
+        name_line: "• Nombre: %{value}"
+        attendance_line: "• Asistencia: %{value}"
+        dietary_line: "• Restricciones alimentarias: %{value}"
+        song_line: "• Canción para la pista: %{value}"
     registry:
       heading: "Lluvia de sobres"
       left_label: "TU PRESENCIA ES NUESTRO MEJOR REGALO"
@@ -217,3 +232,28 @@ es:
       closing_line_1: "¡Estamos muy emocionados de celebrar"
       closing_line_2: "este día tan especial contigo!"
       love_story: "NUESTRA HISTORIA DE AMOR"
+    mailer:
+      header_date: "3 DE JULIO DE 2027 · BARRANQUILLA, COLOMBIA"
+      footer_note: "Rossimari & Roger · rossiyroger.com"
+      reply_hint: "Si necesitas actualizar tu respuesta, simplemente responde a este correo."
+      guest_confirmation:
+        accepted_subject: "Confirmación recibida — Rossimari y Roger · 3 de julio de 2027"
+        declined_subject: "Gracias por responder — Rossimari y Roger"
+        accepted_heading: "¡Qué alegría contar contigo!"
+        declined_heading: "Gracias por avisarnos"
+        accepted_body: "Hola %{name}, hemos recibido tu confirmación para nuestra boda en Barranquilla. Aquí tienes el resumen de tu respuesta y los detalles del gran día."
+        declined_body: "Hola %{name}, hemos recibido tu respuesta. Te vamos a extrañar mucho en Barranquilla, pero agradecemos de corazón que nos hayas avisado."
+        summary_label: "TU CONFIRMACIÓN"
+        schedule_label: "EL GRAN DÍA · SÁBADO 3 DE JULIO DE 2027"
+        ceremony_line: "3:30 PM — Ceremonia religiosa · Iglesia La Torcoroma (Calle 84 #51-45, Alto Prado)"
+        reception_line: "6:00 PM — Cóctel y Recepción · Hotel Country International (Carrera 52 #75-30, Alto Prado)"
+        visit_site: "VER TODOS LOS DETALLES EN ROSSIYROGER.COM"
+        view_church_map: "Mapa de la iglesia"
+        view_reception_map: "Mapa de la recepción"
+      couple_notification:
+        subject: "Nuevo RSVP: %{name} — %{status}"
+        heading: "Nueva confirmación recibida"
+        details_label: "DETALLES DEL INVITADO"
+        totals_label: "RESUMEN ACTUAL"
+        totals_summary: "%{attending} confirmados · %{declined} no asisten · %{total} respuestas totales"
+        reply_directly: "Responde directamente a este correo para escribirle a %{name}."
