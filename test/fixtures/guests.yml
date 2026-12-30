@@ -1,0 +1,34 @@
+camila:
+  invitation: camila_and_andres
+  table: friends_table
+  full_name: "Camila Pérez"
+  allow_name_edit: false
+  attending: true
+  dietary_notes: "Sin mariscos"
+
+andres:
+  invitation: camila_and_andres
+  table: friends_table
+  full_name: "Andrés Gómez"
+  allow_name_edit: false
+  attending: true
+  dietary_notes: ""
+
+carlos:
+  invitation: carlos_solo
+  full_name: "Carlos Mendoza"
+  allow_name_edit: false
+  attending: false
+  dietary_notes: ""
+
+sarah:
+  invitation: english_couple
+  full_name: "Sarah Miller"
+  allow_name_edit: false
+  attending:
+
+sarah_plus_one:
+  invitation: english_couple
+  full_name: "Sarah's Guest"
+  allow_name_edit: true
+  attending:

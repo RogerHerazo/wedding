@@ -50,13 +50,15 @@
       </nav>
 
       <div class="lang-switch" role="group" aria-label="<%= t("wedding.masthead.lang_switch_aria") %>">
+        <% es_path = @invitation ? invitation_path(token: @invitation.token, locale: :es) : root_path(locale: nil) %>
+        <% en_path = @invitation ? invitation_path(token: @invitation.token, locale: :en) : root_path(locale: :en) %>
         <%= link_to "ES",
-                    root_path(locale: nil),
+                    es_path,
                     id: "btn-es",
                     class: "lang-btn#{" active" if I18n.locale == :es}",
                     aria: { current: (I18n.locale == :es ? "page" : nil) } %>
         <%= link_to "EN",
-                    root_path(locale: :en),
+                    en_path,
                     id: "btn-en",
                     class: "lang-btn#{" active" if I18n.locale == :en}",
                     aria: { current: (I18n.locale == :en ? "page" : nil) } %>
@@ -475,7 +477,8 @@
 
   <!-- RSVP -->
   <section class="rsvp-section container" id="rsvp">
-    <button type="button" class="rsvp-trigger" id="rsvp-toggle" aria-expanded="<%= flash[:notice].present? || @rsvp.errors.any? %>" aria-controls="rsvp-drawer" data-wedding-target="rsvpToggle" data-action="wedding#toggleRsvp">
+    <% drawer_open = @invitation.present? || flash[:notice].present? || flash[:alert].present? %>
+    <button type="button" class="rsvp-trigger" id="rsvp-toggle" aria-expanded="<%= drawer_open %>" aria-controls="rsvp-drawer" data-wedding-target="rsvpToggle" data-action="wedding#toggleRsvp">
       <span class="rsvp-word" id="rsvp-word">RSVP</span>
     </button>
 
@@ -489,51 +492,133 @@
       <a href="#registry" class="label-upper rsvp-scroll-note"><%= t("wedding.rsvp.scroll_continue") %></a>
     </div>
 
-    <!-- Expandable Editorial RSVP Form -->
-    <div class="rsvp-drawer<%= " open" if flash[:notice].present? || @rsvp.errors.any? %>" id="rsvp-drawer" data-wedding-target="rsvpDrawer">
-      <div class="label-upper"><%= t("wedding.rsvp.heading") %></div>
-      <%= form_with model: @rsvp, url: rsvps_path, id: "rsvp-form", data: { wedding_target: "rsvpForm", action: "submit->wedding#submitRsvp" } do |f| %>
-        <div class="rsvp-form-grid">
-          <div class="rsvp-field">
-            <%= f.label :guest_name, t("wedding.rsvp.name_label"), for: "guest-name", class: "label-upper" %>
-            <%= f.text_field :guest_name, id: "guest-name", class: "rsvp-input", placeholder: t("wedding.rsvp.name_placeholder"), required: true %>
+    <!-- Expandable Editorial RSVP Drawer -->
+    <div class="rsvp-drawer<%= " open" if drawer_open %>" id="rsvp-drawer" data-wedding-target="rsvpDrawer">
+      <% if @invitation.present? %>
+        <div class="rsvp-invite-header">
+          <div class="label-upper">
+            <%= @invitation.guests.size == 1 ? t("wedding.rsvp.personal_badge_one") : t("wedding.rsvp.personal_badge", count: @invitation.guests.size) %>
           </div>
-          <div class="rsvp-field">
-            <%= f.label :email, t("wedding.rsvp.email_label"), for: "guest-email", class: "label-upper" %>
-            <%= f.email_field :email, id: "guest-email", class: "rsvp-input", placeholder: t("wedding.rsvp.email_placeholder"), required: true, autocomplete: "email" %>
-          </div>
-          <div class="rsvp-field">
-            <%= f.label :attending, t("wedding.rsvp.attendance_label"), for: "guest-attend", class: "label-upper" %>
-            <%= f.select :attending,
-                         [ [ t("wedding.rsvp.attendance_yes"), true ],
-                           [ t("wedding.rsvp.attendance_no"), false ] ],
-                         {},
-                         id: "guest-attend",
-                         class: "rsvp-select" %>
-          </div>
-          <div class="rsvp-field">
-            <%= f.label :dietary_notes, t("wedding.rsvp.dietary_label"), for: "guest-diet", class: "label-upper" %>
-            <%= f.text_field :dietary_notes, id: "guest-diet", class: "rsvp-input", placeholder: t("wedding.rsvp.dietary_placeholder") %>
-          </div>
-          <div class="rsvp-field full">
-            <%= f.label :song_request, t("wedding.rsvp.song_label"), for: "guest-song", class: "label-upper" %>
-            <%= f.text_field :song_request, id: "guest-song", class: "rsvp-input", placeholder: t("wedding.rsvp.song_placeholder") %>
-          </div>
+          <h3 class="rsvp-invite-label"><%= @invitation.label %></h3>
         </div>
-        <div class="rsvp-submit-row">
-          <button type="submit" class="editorial-link" data-wedding-target="rsvpSubmit"><%= t("wedding.rsvp.submit") %></button>
-          <div class="rsvp-feedback">
-            <div class="rsvp-status" id="rsvp-status" aria-live="polite" data-wedding-target="rsvpStatus">
-              <%= flash[:notice] || @rsvp.errors.full_messages.to_sentence %>
-            </div>
-            <a href="<%= flash[:whatsapp_url] || "#" %>"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="editorial-link rsvp-whatsapp-fallback"
-               id="rsvp-whatsapp-fallback"
-               data-wedding-target="rsvpWhatsappFallback"
-               <%= "hidden" unless flash[:whatsapp_url].present? %>><%= t("wedding.rsvp.open_whatsapp") %></a>
+
+        <% seated_guests = @invitation.guests.select { |g| g.attending? && g.table.present? } %>
+        <% if seated_guests.any? %>
+          <div class="rsvp-table-box">
+            <div class="label-upper"><%= t("wedding.rsvp.table_heading") %></div>
+            <ul class="rsvp-table-list">
+              <% seated_guests.each do |guest| %>
+                <li><strong><%= guest.full_name %></strong> — <%= guest.table.name %></li>
+              <% end %>
+            </ul>
           </div>
+        <% end %>
+
+        <% if @invitation.editable? %>
+          <%= form_with url: invitation_rsvp_path(token: @invitation.token), method: :patch, id: "rsvp-form", data: { wedding_target: "rsvpForm", action: "submit->wedding#submitRsvp" } do %>
+            <div class="rsvp-guest-list">
+              <% @invitation.guests.each do |guest| %>
+                <div class="rsvp-guest-row">
+                  <div class="rsvp-field">
+                    <label for="guest-name-<%= guest.id %>" class="label-upper"><%= t("wedding.rsvp.name_label") %></label>
+                    <% if guest.allow_name_edit? %>
+                      <input id="guest-name-<%= guest.id %>"
+                             name="invitation[guests][<%= guest.id %>][full_name]"
+                             type="text"
+                             value="<%= guest.full_name %>"
+                             placeholder="<%= t("wedding.rsvp.name_placeholder") %>"
+                             class="rsvp-input"
+                             required>
+                    <% else %>
+                      <div class="rsvp-guest-static-name" id="guest-name-<%= guest.id %>"><%= guest.full_name %></div>
+                    <% end %>
+                  </div>
+
+                  <div class="rsvp-field">
+                    <label for="guest-attend-<%= guest.id %>" class="label-upper"><%= t("wedding.rsvp.attendance_label") %></label>
+                    <select id="guest-attend-<%= guest.id %>"
+                            name="invitation[guests][<%= guest.id %>][attending]"
+                            class="rsvp-select"
+                            required>
+                      <option value="" <%= "selected" if guest.attending.nil? %> disabled><%= t("wedding.rsvp.attendance_prompt") %></option>
+                      <option value="true" <%= "selected" if guest.attending == true %>><%= t("wedding.rsvp.attendance_yes") %></option>
+                      <option value="false" <%= "selected" if guest.attending == false %>><%= t("wedding.rsvp.attendance_no") %></option>
+                    </select>
+                  </div>
+
+                  <div class="rsvp-field full">
+                    <label for="guest-diet-<%= guest.id %>" class="label-upper"><%= t("wedding.rsvp.dietary_label") %></label>
+                    <input id="guest-diet-<%= guest.id %>"
+                           name="invitation[guests][<%= guest.id %>][dietary_notes]"
+                           type="text"
+                           value="<%= guest.dietary_notes %>"
+                           placeholder="<%= t("wedding.rsvp.dietary_placeholder") %>"
+                           class="rsvp-input">
+                  </div>
+                </div>
+              <% end %>
+            </div>
+
+            <div class="rsvp-form-grid">
+              <div class="rsvp-field">
+                <label for="invitation-email" class="label-upper"><%= t("wedding.rsvp.email_label") %></label>
+                <input id="invitation-email"
+                       name="invitation[email]"
+                       type="email"
+                       value="<%= @invitation.email %>"
+                       placeholder="<%= t("wedding.rsvp.email_placeholder") %>"
+                       autocomplete="email"
+                       class="rsvp-input"
+                       required>
+              </div>
+              <div class="rsvp-field">
+                <label for="invitation-song" class="label-upper"><%= t("wedding.rsvp.song_label") %></label>
+                <input id="invitation-song"
+                       name="invitation[song_request]"
+                       type="text"
+                       value="<%= @invitation.song_request %>"
+                       placeholder="<%= t("wedding.rsvp.song_placeholder") %>"
+                       class="rsvp-input">
+              </div>
+            </div>
+
+            <p class="rsvp-deadline-note"><%= t("wedding.rsvp.deadline_note") %></p>
+
+            <div class="rsvp-submit-row">
+              <button type="submit" class="editorial-link" data-wedding-target="rsvpSubmit">
+                <%= @invitation.responded? ? t("wedding.rsvp.update_submit") : t("wedding.rsvp.submit") %>
+              </button>
+              <div class="rsvp-feedback">
+                <div class="rsvp-status" id="rsvp-status" aria-live="polite" data-wedding-target="rsvpStatus">
+                  <%= flash[:notice] || flash[:alert] %>
+                </div>
+                <a href="<%= flash[:whatsapp_url] || "#" %>"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="editorial-link rsvp-whatsapp-fallback"
+                   id="rsvp-whatsapp-fallback"
+                   data-wedding-target="rsvpWhatsappFallback"
+                   <%= "hidden" unless flash[:whatsapp_url].present? %>><%= t("wedding.rsvp.open_whatsapp") %></a>
+              </div>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="rsvp-readonly-list">
+            <% @invitation.guests.each do |guest| %>
+              <div class="rsvp-readonly-row">
+                <span class="rsvp-guest-static-name"><%= guest.full_name %></span>
+                <span class="label-upper">
+                  <%= t(guest.attending.nil? ? "wedding.rsvp.attendance_pending" : (guest.attending? ? "wedding.rsvp.attendance_yes" : "wedding.rsvp.attendance_no")) %>
+                </span>
+              </div>
+            <% end %>
+          </div>
+          <p class="rsvp-deadline-note"><%= t("wedding.rsvp.deadline_passed") %></p>
+        <% end %>
+      <% else %>
+        <div class="rsvp-invite-only" id="rsvp-invite-only">
+          <div class="label-upper"><%= t("wedding.rsvp.invite_only_heading") %></div>
+          <p class="rsvp-invite-only-copy"><%= t("wedding.rsvp.invite_only_body") %></p>
         </div>
       <% end %>
     </div>

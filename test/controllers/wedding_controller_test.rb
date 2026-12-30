@@ -1,7 +1,7 @@
 require "test_helper"
 
 class WeddingControllerTest < ActionDispatch::IntegrationTest
-  test "renders wedding landing page in Spanish by default" do
+  test "renders wedding landing page in Spanish by default without public RSVP form" do
     get root_url
     assert_response :success
     assert_select "html[lang='es']"
@@ -9,7 +9,8 @@ class WeddingControllerTest < ActionDispatch::IntegrationTest
     assert_select "a#btn-es.active", "ES"
     assert_select "a#btn-en", "EN"
     assert_select ".countdown-grid[data-target-iso='2027-07-03T15:30:00-05:00']"
-    assert_select "form#rsvp-form"
+    assert_select "form#rsvp-form", count: 0
+    assert_select "#rsvp-invite-only"
     assert_select "section#our-story h2", "Nuestra historia"
     assert_select "section#wedding-weekend article.day-block", count: 5
     assert_select "section#wedding-weekend iframe", count: 2
@@ -30,5 +31,6 @@ class WeddingControllerTest < ActionDispatch::IntegrationTest
     assert_select "section#our-story h2", "Our story"
     assert_select "section#wedding-weekend h2", "Wedding Weekend"
     assert_select "section#registry h2", "Gifts & Registry"
+    assert_select "#rsvp-invite-only"
   end
 end

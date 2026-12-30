@@ -26,21 +26,48 @@ es:
       update: "Actualizar %{model}"
   activerecord:
     models:
-      rsvp:
-        one: "Confirmación"
-        other: "Confirmaciones"
+      invitation:
+        one: "Invitación"
+        other: "Invitaciones"
+      guest:
+        one: "Invitado"
+        other: "Invitados"
+      table:
+        one: "Mesa"
+        other: "Mesas"
       user:
         one: "Usuario"
         other: "Usuarios"
     attributes:
-      rsvp:
-        guest_name: "El nombre completo"
-        email: "El correo electrónico"
-        attending: "La asistencia"
-        dietary_notes: "Las restricciones alimentarias"
-        song_request: "La canción"
-        created_at: "Recibido"
+      invitation:
+        label: "Familia o pareja"
+        token: "Token"
+        locale: "Idioma"
+        email: "Correo electrónico"
+        song_request: "Canción para la pista"
+        responded_at: "Respondida"
+        notes: "Notas privadas"
+        guests: "Invitados"
+        seats_summary: "Confirmados"
+        created_at: "Creada"
+        updated_at: "Actualizada"
+      guest:
+        invitation: "Invitación"
+        table: "Mesa"
+        full_name: "Nombre completo"
+        allow_name_edit: "Permitir editar nombre (+1)"
+        attending: "Asistencia"
+        dietary_notes: "Restricciones alimentarias"
+        created_at: "Creado"
         updated_at: "Actualizado"
+      table:
+        name: "Nombre de la mesa"
+        capacity: "Capacidad"
+        occupancy_summary: "Ocupación"
+        guests: "Invitados asignados"
+        notes: "Notas"
+        created_at: "Creada"
+        updated_at: "Actualizada"
       user:
         email_address: "Correo electrónico"
         password: "Contraseña"
@@ -52,6 +79,16 @@ es:
       sign_out: "Cerrar sesión"
     users:
       cannot_delete_self: "No puedes eliminar tu propia cuenta."
+    invitations:
+      personal_link_heading: "Enlace personal de invitación"
+      copy_link: "Copiar enlace"
+      copied: "¡Copiado!"
+      send_whatsapp: "Enviar invitación por WhatsApp"
+      whatsapp_share_message: |-
+        ¡Hola %{label}! 💍
+        Nos encantaría celebrar nuestra boda contigo el 3 de julio de 2027 en Barranquilla.
+        Aquí está tu invitación personal para ver todos los detalles y confirmar tu asistencia:
+        %{url}
   errors:
     format: "%{attribute} %{message}"
     messages:
@@ -196,20 +233,33 @@ es:
       monogram_aria: "Monograma R y R"
       scroll_continue: "Desliza para continuar"
       heading: "CONFIRMA TU ASISTENCIA"
+      invite_only_heading: "SOLO CON INVITACIÓN PERSONAL"
+      invite_only_body: "Para confirmar tu asistencia, por favor abre el enlace personal que recibiste en tu invitación. Si no lo encuentras, escríbenos a rsvp@rossiyroger.com."
+      personal_badge: "INVITACIÓN PERSONAL · %{count} CUPOS"
+      personal_badge_one: "INVITACIÓN PERSONAL · 1 CUPO"
+      deadline_note: "Puedes actualizar tu confirmación hasta el 30 de abril de 2027."
+      deadline_passed: "El plazo para modificar confirmaciones cerró el 30 de abril de 2027. Escríbenos a rsvp@rossiyroger.com si necesitas hacer algún cambio."
+      not_found: "No encontramos esa invitación. Verifica tu enlace personal."
+      rate_limited: "Demasiados intentos en poco tiempo. Espera unos minutos e intenta de nuevo."
+      email_required: "El correo electrónico es obligatorio para enviarte tu confirmación."
+      guest_attendance_required: "Por favor indica si %{name} asistirá o no."
       name_label: "Nombre completo"
-      name_placeholder: "Ej. Camila y Andrés"
+      name_placeholder: "Nombre de tu acompañante"
       email_label: "Correo electrónico"
       email_placeholder: "tu@correo.com"
       attendance_label: "Asistencia"
+      attendance_prompt: "Selecciona una opción"
       attendance_yes: "Confirmo con alegría"
-      attendance_no: "Lamentablemente no podré asistir"
+      attendance_no: "No podré asistir"
+      attendance_pending: "Pendiente"
       dietary_label: "Restricciones alimentarias"
       dietary_placeholder: "Alergias o preferencias"
       song_label: "Canción para la pista"
       song_placeholder: "Una canción que no puede faltar"
+      table_heading: "TU MESA ASIGNADA"
       submit: "ENVIAR RSVP"
+      update_submit: "ACTUALIZAR RSVP"
       error_generic: "No pudimos enviar tu confirmación en este momento. Intenta de nuevo."
-      default_guest: "querido invitado"
       accepted_message: "Gracias, %{name}. ¡Qué alegría celebrar contigo en Barranquilla!"
       declined_message: "Gracias por avisarnos, %{name}. Te vamos a extrañar."
       open_whatsapp: "ABRIR EN WHATSAPP"
@@ -220,9 +270,6 @@ es:
         declined_intro: |-
           ¡Hola Rossimari y Roger!
           Gracias por la invitación a su boda el 3 de julio de 2027 en Barranquilla. Lamentablemente no podré asistir, pero les deseo toda la felicidad del mundo.
-        name_line: "• Nombre: %{value}"
-        attendance_line: "• Asistencia: %{value}"
-        dietary_line: "• Restricciones alimentarias: %{value}"
         song_line: "• Canción para la pista: %{value}"
     registry:
       heading: "Lluvia de sobres"
@@ -247,13 +294,13 @@ es:
         schedule_label: "EL GRAN DÍA · SÁBADO 3 DE JULIO DE 2027"
         ceremony_line: "3:30 PM — Ceremonia religiosa · Iglesia La Torcoroma (Calle 84 #51-45, Alto Prado)"
         reception_line: "6:00 PM — Cóctel y Recepción · Hotel Country International (Carrera 52 #75-30, Alto Prado)"
-        visit_site: "VER TODOS LOS DETALLES EN ROSSIYROGER.COM"
+        visit_site: "VER O ACTUALIZAR TU INVITACIÓN"
         view_church_map: "Mapa de la iglesia"
         view_reception_map: "Mapa de la recepción"
       couple_notification:
-        subject: "Nuevo RSVP: %{name} — %{status}"
-        heading: "Nueva confirmación recibida"
-        details_label: "DETALLES DEL INVITADO"
-        totals_label: "RESUMEN ACTUAL"
-        totals_summary: "%{attending} confirmados · %{declined} no asisten · %{total} respuestas totales"
+        subject: "RSVP actualizado: %{name} (%{seats} confirmados)"
+        heading: "Confirmación recibida"
+        details_label: "INVITADOS EN ESTA INVITACIÓN"
+        totals_label: "RESUMEN GENERAL DE INVITADOS"
+        totals_summary: "%{attending} confirmados · %{declined} no asisten · %{pending} pendientes (%{total} invitados totales)"
         reply_directly: "Responde directamente a este correo para escribirle a %{name}."

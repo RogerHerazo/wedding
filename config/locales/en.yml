@@ -1,20 +1,47 @@
 en:
   activerecord:
     models:
-      rsvp:
-        one: "RSVP"
-        other: "RSVPs"
+      invitation:
+        one: "Invitation"
+        other: "Invitations"
+      guest:
+        one: "Guest"
+        other: "Guests"
+      table:
+        one: "Table"
+        other: "Tables"
       user:
         one: "User"
         other: "Users"
     attributes:
-      rsvp:
-        guest_name: "Guest name"
+      invitation:
+        label: "Party / Household"
+        token: "Token"
+        locale: "Language"
         email: "Email"
+        song_request: "Song request"
+        responded_at: "Responded at"
+        notes: "Private notes"
+        guests: "Guests"
+        seats_summary: "Confirmed"
+        created_at: "Created"
+        updated_at: "Updated"
+      guest:
+        invitation: "Invitation"
+        table: "Table"
+        full_name: "Full name"
+        allow_name_edit: "Allow name edit (+1)"
         attending: "Attendance"
         dietary_notes: "Dietary notes"
-        song_request: "Song request"
-        created_at: "Submitted"
+        created_at: "Created"
+        updated_at: "Updated"
+      table:
+        name: "Table name"
+        capacity: "Capacity"
+        occupancy_summary: "Occupancy"
+        guests: "Assigned guests"
+        notes: "Notes"
+        created_at: "Created"
         updated_at: "Updated"
       user:
         email_address: "Email address"
@@ -27,6 +54,16 @@ en:
       sign_out: "Sign out"
     users:
       cannot_delete_self: "You cannot delete your own account."
+    invitations:
+      personal_link_heading: "Personal invitation link"
+      copy_link: "Copy link"
+      copied: "Copied!"
+      send_whatsapp: "Send invite via WhatsApp"
+      whatsapp_share_message: |-
+        Hi %{label}! 💍
+        We would love to celebrate our wedding with you on July 3, 2027 in Barranquilla, Colombia.
+        Here is your personal invitation link with all the details and your RSVP:
+        %{url}
 
   wedding:
     meta:
@@ -162,33 +199,43 @@ en:
       monogram_aria: "R and R monogram"
       scroll_continue: "Scroll to continue"
       heading: "CONFIRM YOUR ATTENDANCE"
+      invite_only_heading: "BY PERSONAL INVITATION"
+      invite_only_body: "To confirm your attendance, please open the personal link from your invitation. If you can't find it, write to us at rsvp@rossiyroger.com."
+      personal_badge: "PERSONAL INVITATION · %{count} SEATS"
+      personal_badge_one: "PERSONAL INVITATION · 1 SEAT"
+      deadline_note: "You can update your response anytime until April 30, 2027."
+      deadline_passed: "The deadline to update RSVPs closed on April 30, 2027. Please email rsvp@rossiyroger.com if you need to make a change."
+      not_found: "We couldn't find that invitation. Please check your personal link."
+      rate_limited: "Too many attempts in a short time. Please wait a few minutes and try again."
+      email_required: "Email address is required so we can send your confirmation."
+      guest_attendance_required: "Please select whether %{name} will be attending."
       name_label: "Full Name"
-      name_placeholder: "e.g. Camila & Andrés"
+      name_placeholder: "Your guest's full name"
       email_label: "Email Address"
       email_placeholder: "you@example.com"
       attendance_label: "Attendance"
+      attendance_prompt: "Select an option"
       attendance_yes: "Joyfully Accepts"
       attendance_no: "Regretfully Declines"
+      attendance_pending: "Pending"
       dietary_label: "Dietary Notes"
       dietary_placeholder: "Allergies or preferences"
       song_label: "Song Request"
       song_placeholder: "A track for the dance floor"
+      table_heading: "YOUR ASSIGNED TABLE"
       submit: "SEND RSVP"
+      update_submit: "UPDATE RSVP"
       error_generic: "Unable to submit right now. Please try again."
-      default_guest: "dear guest"
       accepted_message: "Thank you, %{name}. We cannot wait to celebrate with you in Barranquilla."
       declined_message: "Thank you for letting us know, %{name}. You will be missed."
       open_whatsapp: "OPEN IN WHATSAPP"
       whatsapp:
         accepted_intro: |-
           Hi Rossimari & Roger!
-          I'm confirming my RSVP for your wedding on July 3, 2027 in Barranquilla.
+          I'm confirming our RSVP for your wedding on July 3, 2027 in Barranquilla.
         declined_intro: |-
           Hi Rossimari & Roger!
-          Thank you so much for inviting me to your wedding on July 3, 2027 in Barranquilla. Regretfully I won't be able to attend, but I'm wishing you both all the happiness.
-        name_line: "• Name: %{value}"
-        attendance_line: "• Attendance: %{value}"
-        dietary_line: "• Dietary notes: %{value}"
+          Thank you so much for inviting us to your wedding on July 3, 2027 in Barranquilla. Regretfully we won't be able to attend, but we're wishing you both all the happiness.
         song_line: "• Song request: %{value}"
     registry:
       heading: "Gifts & Registry"
@@ -213,13 +260,13 @@ en:
         schedule_label: "THE BIG DAY · SATURDAY, JULY 3, 2027"
         ceremony_line: "3:30 PM — Wedding Ceremony · Iglesia La Torcoroma (Calle 84 #51-45, Alto Prado)"
         reception_line: "6:00 PM — Cocktail & Reception · Hotel Country International (Carrera 52 #75-30, Alto Prado)"
-        visit_site: "VIEW ALL DETAILS AT ROSSIYROGER.COM"
+        visit_site: "VIEW OR UPDATE YOUR INVITATION"
         view_church_map: "Church map"
         view_reception_map: "Reception map"
       couple_notification:
-        subject: "New RSVP: %{name} — %{status}"
-        heading: "New RSVP received"
-        details_label: "GUEST DETAILS"
-        totals_label: "CURRENT TOTALS"
-        totals_summary: "%{attending} attending · %{declined} declined · %{total} total responses"
+        subject: "RSVP update: %{name} (%{seats} attending)"
+        heading: "RSVP received"
+        details_label: "GUESTS ON THIS INVITATION"
+        totals_label: "OVERALL GUEST COUNTS"
+        totals_summary: "%{attending} attending · %{declined} declined · %{pending} pending (%{total} total guests)"
         reply_directly: "Reply directly to this email to message %{name}."

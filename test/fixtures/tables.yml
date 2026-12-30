@@ -1,0 +1,9 @@
+family_table:
+  name: "Mesa 1 — Familia"
+  capacity: 10
+  notes: "Cerca de la pista"
+
+friends_table:
+  name: "Mesa 4 — Amigos"
+  capacity: 8
+  notes: ""

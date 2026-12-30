@@ -194,7 +194,6 @@ export default class extends Controller {
       const data = await response.json()
       if (response.ok) {
         this.rsvpStatusTarget.textContent = data.message
-        form.reset()
 
         if (data.whatsapp_url) {
           if (waWindow && !waWindow.closed) {

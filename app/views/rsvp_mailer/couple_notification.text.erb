@@ -1,13 +1,11 @@
-<%= t("wedding.mailer.couple_notification.heading") %>
+<%= t("wedding.mailer.couple_notification.heading") %> — <%= @invitation.label %>
 
 <%= t("wedding.mailer.couple_notification.details_label") %>
-- <%= t("wedding.rsvp.name_label") %>: <%= @rsvp.guest_name %>
-- <%= t("wedding.rsvp.email_label") %>: <%= @rsvp.email %>
-- <%= t("wedding.rsvp.attendance_label") %>: <%= t(@rsvp.attending? ? "wedding.rsvp.attendance_yes" : "wedding.rsvp.attendance_no") %>
-<% if @rsvp.dietary_notes.present? %>- <%= t("wedding.rsvp.dietary_label") %>: <%= @rsvp.dietary_notes %>
-<% end %><% if @rsvp.song_request.present? %>- <%= t("wedding.rsvp.song_label") %>: <%= @rsvp.song_request %>
+<% @invitation.guests.each do |guest| %>- <%= guest.full_name %>: <%= t(guest.attending? ? "wedding.rsvp.attendance_yes" : "wedding.rsvp.attendance_no") %><%= " (#{guest.dietary_notes})" if guest.dietary_notes.present? %>
+<% end %>- <%= t("wedding.rsvp.email_label") %>: <%= @invitation.email %>
+<% if @invitation.song_request.present? %>- <%= t("wedding.rsvp.song_label") %>: <%= @invitation.song_request %>
 <% end %>
 <%= t("wedding.mailer.couple_notification.totals_label") %>
-<%= t("wedding.mailer.couple_notification.totals_summary", attending: @attending_count, declined: @declined_count, total: @total_count) %>
+<%= t("wedding.mailer.couple_notification.totals_summary", attending: @attending_count, declined: @declined_count, pending: @pending_count, total: @total_count) %>
 
-<%= t("wedding.mailer.couple_notification.reply_directly", name: @rsvp.guest_name) %>
+<%= t("wedding.mailer.couple_notification.reply_directly", name: @invitation.label) %>

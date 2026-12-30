@@ -10,15 +10,31 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_171921) do
-  create_table "rsvps", force: :cascade do |t|
-    t.string "guest_name", null: false
-    t.boolean "attending", default: true, null: false
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_194639) do
+  create_table "guests", force: :cascade do |t|
+    t.integer "invitation_id", null: false
+    t.integer "table_id"
+    t.string "full_name", null: false
+    t.boolean "allow_name_edit", default: false, null: false
+    t.boolean "attending"
     t.text "dietary_notes"
-    t.string "song_request"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["invitation_id"], name: "index_guests_on_invitation_id"
+    t.index ["table_id"], name: "index_guests_on_table_id"
+  end
+
+  create_table "invitations", force: :cascade do |t|
+    t.string "label", null: false
+    t.string "token", null: false
+    t.string "locale", default: "es", null: false
     t.string "email"
+    t.string "song_request"
+    t.datetime "responded_at"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["token"], name: "index_invitations_on_token", unique: true
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -30,6 +46,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_171921) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "tables", force: :cascade do |t|
+    t.string "name", null: false
+    t.integer "capacity", default: 10, null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_tables_on_name", unique: true
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email_address", null: false
     t.string "password_digest", null: false
@@ -38,5 +63,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_171921) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "guests", "invitations"
+  add_foreign_key "guests", "tables"
   add_foreign_key "sessions", "users"
 end
