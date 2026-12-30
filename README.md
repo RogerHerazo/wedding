@@ -1,24 +1,34 @@
-# README
+# Wedding
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Bilingual (ES/EN) Rails 8.1 wedding website with RSVP collection and an Administrate-powered admin panel.
 
-Things you may want to cover:
+## Admin Panel
 
-* Ruby version
+The admin dashboard is mounted at `/admin` and protected by Rails 8 built-in authentication (`/session/new`).
 
-* System dependencies
+### Creating an Admin User
 
-* Configuration
+Seed an admin user using environment variables (idempotent):
 
-* Database creation
+```bash
+ADMIN_EMAIL="admin@example.com" ADMIN_PASSWORD="your-strong-password" bin/rails db:seed
+```
 
-* Database initialization
+Or create one directly with `bin/rails runner`:
 
-* How to run the test suite
+```bash
+bin/rails runner 'User.create!(email_address: "admin@example.com", password: "your-strong-password", password_confirmation: "your-strong-password")'
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+On Fly.io, run this inside the app machine:
 
-* Deployment instructions
+```bash
+fly ssh console -C "bin/rails runner 'User.create!(email_address: \"admin@example.com\", password: \"your-strong-password\", password_confirmation: \"your-strong-password\")'"
+```
 
-* ...
+## Development & Tests
+
+```bash
+bin/dev          # Start Rails + Tailwind CSS watcher
+bin/ci           # Run RuboCop, Brakeman, audits, tests, and seed check
+```

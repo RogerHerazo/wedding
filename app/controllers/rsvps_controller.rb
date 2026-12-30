@@ -1,4 +1,6 @@
 class RsvpsController < ApplicationController
+  allow_unauthenticated_access
+
   def create
     @rsvp = Rsvp.new(rsvp_params)
 

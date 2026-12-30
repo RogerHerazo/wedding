@@ -1,18 +1,64 @@
 es:
+  date:
+    abbr_day_names: [ dom, lun, mar, mié, jue, vie, sáb ]
+    abbr_month_names: [ ~, ene, feb, mar, abr, may, jun, jul, ago, sep, oct, nov, dic ]
+    day_names: [ domingo, lunes, martes, miércoles, jueves, viernes, sábado ]
+    formats:
+      default: "%d/%m/%Y"
+      long: "%-d de %B de %Y"
+      short: "%-d de %b"
+    month_names: [ ~, enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre ]
+    order:
+      - day
+      - month
+      - year
+  time:
+    am: "am"
+    pm: "pm"
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      long: "%A, %-d de %B de %Y %H:%M"
+      short: "%-d de %b %H:%M"
+  helpers:
+    submit:
+      create: "Crear %{model}"
+      submit: "Guardar %{model}"
+      update: "Actualizar %{model}"
   activerecord:
     models:
-      rsvp: "Confirmación"
+      rsvp:
+        one: "Confirmación"
+        other: "Confirmaciones"
+      user:
+        one: "Usuario"
+        other: "Usuarios"
     attributes:
       rsvp:
         guest_name: "El nombre completo"
         attending: "La asistencia"
         dietary_notes: "Las restricciones alimentarias"
         song_request: "La canción"
+        created_at: "Recibido"
+        updated_at: "Actualizado"
+      user:
+        email_address: "Correo electrónico"
+        password: "Contraseña"
+        password_confirmation: "Confirmar contraseña"
+        created_at: "Creado"
+        updated_at: "Actualizado"
+  admin:
+    navigation:
+      sign_out: "Cerrar sesión"
+    users:
+      cannot_delete_self: "No puedes eliminar tu propia cuenta."
   errors:
     format: "%{attribute} %{message}"
     messages:
       blank: "no puede estar en blanco"
+      confirmation: "no coincide con la confirmación"
       inclusion: "no es una opción válida"
+      invalid: "no es válido"
+      taken: "ya está en uso"
       too_long: "es demasiado largo (máximo %{count} caracteres)"
 
   wedding:

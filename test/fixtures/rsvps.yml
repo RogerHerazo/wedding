@@ -1,13 +1,11 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+attending_guest:
+  guest_name: Camila y Andrés
+  attending: true
+  dietary_notes: Sin mariscos
+  song_request: La Rebelión
 
-one:
-  guest_name: MyString
+declined_guest:
+  guest_name: Carlos Mendoza
   attending: false
-  dietary_notes: MyText
-  song_request: MyString
-
-two:
-  guest_name: MyString
-  attending: false
-  dietary_notes: MyText
-  song_request: MyString
+  dietary_notes: ""
+  song_request: ""
