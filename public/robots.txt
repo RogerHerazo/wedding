@@ -1,1 +1,9 @@
-# See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /i/
+Disallow: /support
+Disallow: /en/support
+Disallow: /es/support
+Disallow: /session
+Disallow: /passwords

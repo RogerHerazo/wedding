@@ -1,3 +1,5 @@
-<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="256" cy="256" r="256" fill="red"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#f7f7eb"/>
+  <rect x="24" y="24" width="464" height="464" fill="none" stroke="#dedfd2" stroke-width="8"/>
+  <text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" font-family="Georgia, 'Times New Roman', serif" font-size="210" fill="#17180f" letter-spacing="-6">R<tspan font-style="italic" font-size="145" fill="#929485" dx="6" dy="-6">&amp;</tspan><tspan dx="6" dy="6">R</tspan></text>
 </svg>

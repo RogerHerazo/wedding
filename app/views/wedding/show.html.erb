@@ -1,4 +1,21 @@
-<% content_for :title, t("wedding.meta.title") %>
+<% if @invitation.present? %>
+  <% content_for :robots, "noindex, nofollow" %>
+  <% content_for :title, t("wedding.meta.invitation_title") %>
+  <% content_for :meta_description, t("wedding.meta.invitation_description") %>
+  <% content_for :og_url, @invitation.public_url %>
+<% else %>
+  <% content_for :robots, "index, follow" %>
+  <% content_for :title, t("wedding.meta.title") %>
+  <% content_for :meta_description, t("wedding.meta.description") %>
+  <% canonical_url = I18n.locale == :en ? "https://rossiyroger.com/en" : "https://rossiyroger.com/" %>
+  <% content_for :og_url, canonical_url %>
+  <% content_for :head do %>
+    <link rel="canonical" href="<%= canonical_url %>">
+    <link rel="alternate" hreflang="es" href="https://rossiyroger.com/">
+    <link rel="alternate" hreflang="en" href="https://rossiyroger.com/en">
+    <link rel="alternate" hreflang="x-default" href="https://rossiyroger.com/">
+  <% end %>
+<% end %>
 <% content_for :body_controller, "wedding" %>
 
 <!-- MASTHEAD -->

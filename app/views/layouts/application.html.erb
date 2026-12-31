@@ -3,10 +3,38 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title><%= content_for(:title) || t("wedding.meta.title") %></title>
+    <meta name="robots" content="<%= content_for(:robots) || "noindex, nofollow" %>">
+    <meta name="theme-color" content="#f7f7eb">
+    <% page_title = content_for(:title) || t("wedding.meta.title") %>
+    <% page_description = content_for(:meta_description) || t("wedding.meta.description") %>
+    <% og_url = content_for(:og_url) || "https://rossiyroger.com#{request.path == "/" ? "/" : request.path}" %>
+    <% og_image = "https://rossiyroger.com/og-share.jpg" %>
+    <title><%= page_title %></title>
+    <meta name="description" content="<%= page_description %>">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+
+    <% unless content_for?(:skip_social_meta) %>
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="Rossimari &amp; Roger">
+      <meta property="og:locale" content="<%= I18n.locale == :en ? "en_US" : "es_CO" %>">
+      <meta property="og:locale:alternate" content="<%= I18n.locale == :en ? "es_CO" : "en_US" %>">
+      <meta property="og:title" content="<%= page_title %>">
+      <meta property="og:description" content="<%= page_description %>">
+      <meta property="og:url" content="<%= og_url %>">
+      <meta property="og:image" content="<%= og_image %>">
+      <meta property="og:image:secure_url" content="<%= og_image %>">
+      <meta property="og:image:type" content="image/jpeg">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content="<%= t("wedding.meta.og_image_alt") %>">
+
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="<%= page_title %>">
+      <meta name="twitter:description" content="<%= page_description %>">
+      <meta name="twitter:image" content="<%= og_image %>">
+      <meta name="twitter:image:alt" content="<%= t("wedding.meta.og_image_alt") %>">
+    <% end %>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +42,10 @@
 
     <%= yield :head %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+    <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+    <link rel="icon" href="/icon.png?v=2" type="image/png" sizes="512x512">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180">
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>

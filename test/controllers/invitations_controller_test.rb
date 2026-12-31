@@ -16,6 +16,9 @@ class InvitationsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".rsvp-table-box", /Mesa 4 — Amigos/
     assert_select "#rsvp-wallet-box:not([hidden])"
     assert_select "a#rsvp-wallet-link[href='#{invitation_wallet_path(token: invitation.token)}']"
+    assert_select "meta[name='robots'][content='noindex, nofollow']"
+    assert_select "meta[property='og:title'][content='Estás invitado — Boda de Rossimari y Roger']"
+    assert_select "meta[property='og:image'][content='https://rossiyroger.com/og-share.jpg']"
   end
 
   test "opens English invitation automatically in English" do

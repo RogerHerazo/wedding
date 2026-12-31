@@ -106,6 +106,10 @@ es:
   wedding:
     meta:
       title: "Rossimari & Roger — 3 de julio de 2027"
+      description: "Acompáñanos a celebrar nuestra boda el 3 de julio de 2027 en Barranquilla, Atlántico, Colombia. Consulta la programación del fin de semana, hoteles recomendados y todos los detalles."
+      invitation_title: "Estás invitado — Boda de Rossimari y Roger"
+      invitation_description: "3 de julio de 2027 · Barranquilla, Colombia. Abre tu invitación personal para ver todos los detalles y confirmar tu asistencia."
+      og_image_alt: "Monograma R & R — Boda de Rossimari y Roger, 3 de julio de 2027 en Barranquilla, Colombia"
     masthead:
       monogram_aria: "Rossimari y Roger — Inicio"
       date: "3 de julio de 2027"

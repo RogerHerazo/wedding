@@ -21,6 +21,14 @@ class WeddingControllerTest < ActionDispatch::IntegrationTest
     assert_select "section#rsvp"
     assert_select "section#registry"
     assert_select "a[href*='support']", count: 0
+    assert_select "meta[name='robots'][content='index, follow']"
+    assert_select "meta[property='og:image'][content='https://rossiyroger.com/og-share.jpg']"
+    assert_select "meta[property='og:locale'][content='es_CO']"
+    assert_select "meta[name='twitter:card'][content='summary_large_image']"
+    assert_select "link[rel='canonical'][href='https://rossiyroger.com/']"
+    assert_select "link[rel='alternate'][hreflang='en'][href='https://rossiyroger.com/en']"
+    assert_select "link[rel='icon'][href='/icon.svg?v=2']"
+    assert_select "link[rel='apple-touch-icon'][href='/apple-touch-icon.png?v=2']"
   end
 
   test "renders wedding landing page in English on /en" do
@@ -34,6 +42,8 @@ class WeddingControllerTest < ActionDispatch::IntegrationTest
     assert_select "section#registry h2", "Gifts & Registry"
     assert_select "#rsvp-invite-only"
     assert_select "a[href*='support']", count: 0
+    assert_select "meta[property='og:locale'][content='en_US']"
+    assert_select "link[rel='canonical'][href='https://rossiyroger.com/en']"
   end
 
   test "renders unlinked support page in Spanish by default with support email only" do
@@ -42,6 +52,8 @@ class WeddingControllerTest < ActionDispatch::IntegrationTest
     assert_select "html[lang='es']"
     assert_select "h1#support-heading", "Soporte"
     assert_select "a[href='mailto:support@rossiyroger.com']", "support@rossiyroger.com"
+    assert_select "meta[name='robots'][content='noindex, nofollow']"
+    assert_select "meta[property='og:image']", count: 0
     assert_no_match(/\+57|301|304|Ahumada|Herazo|gmail\.com/i, response.body)
   end
 
@@ -51,6 +63,8 @@ class WeddingControllerTest < ActionDispatch::IntegrationTest
     assert_select "html[lang='en']"
     assert_select "h1#support-heading", "Support"
     assert_select "a[href='mailto:support@rossiyroger.com']", "support@rossiyroger.com"
+    assert_select "meta[name='robots'][content='noindex, nofollow']"
+    assert_select "meta[property='og:image']", count: 0
     assert_no_match(/\+57|301|304|Ahumada|Herazo|gmail\.com/i, response.body)
   end
 end
