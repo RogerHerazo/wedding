@@ -16,6 +16,7 @@ Rails.application.routes.draw do
 
   scope "(:locale)", locale: /es|en/ do
     root "wedding#show"
+    get "support", to: "wedding#support", as: :support
     get "i/:token", to: "invitations#show", as: :invitation
     patch "i/:token/rsvp", to: "invitations#update", as: :invitation_rsvp
   end

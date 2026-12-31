@@ -20,6 +20,7 @@ class WeddingControllerTest < ActionDispatch::IntegrationTest
     assert_select "section#travel iframe", count: 3
     assert_select "section#rsvp"
     assert_select "section#registry"
+    assert_select "a[href*='support']", count: 0
   end
 
   test "renders wedding landing page in English on /en" do
@@ -32,5 +33,24 @@ class WeddingControllerTest < ActionDispatch::IntegrationTest
     assert_select "section#wedding-weekend h2", "Wedding Weekend"
     assert_select "section#registry h2", "Gifts & Registry"
     assert_select "#rsvp-invite-only"
+    assert_select "a[href*='support']", count: 0
+  end
+
+  test "renders unlinked support page in Spanish by default with support email only" do
+    get support_url
+    assert_response :success
+    assert_select "html[lang='es']"
+    assert_select "h1#support-heading", "Soporte"
+    assert_select "a[href='mailto:support@rossiyroger.com']", "support@rossiyroger.com"
+    assert_no_match(/\+57|301|304|Ahumada|Herazo|gmail\.com/i, response.body)
+  end
+
+  test "renders unlinked support page in English on /en/support" do
+    get support_url(locale: :en)
+    assert_response :success
+    assert_select "html[lang='en']"
+    assert_select "h1#support-heading", "Support"
+    assert_select "a[href='mailto:support@rossiyroger.com']", "support@rossiyroger.com"
+    assert_no_match(/\+57|301|304|Ahumada|Herazo|gmail\.com/i, response.body)
   end
 end

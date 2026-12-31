@@ -4,4 +4,7 @@ class WeddingController < ApplicationController
   def show
     @invitation = nil
   end
+
+  def support
+  end
 end

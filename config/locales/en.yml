@@ -270,3 +270,15 @@ en:
         totals_label: "OVERALL GUEST COUNTS"
         totals_summary: "%{attending} attending · %{declined} declined · %{pending} pending (%{total} total guests)"
         reply_directly: "Reply directly to this email to message %{name}."
+    support:
+      meta_title: "Support — rossiyroger.com"
+      eyebrow: "GUEST ASSISTANCE"
+      heading: "Support"
+      intro: "If you need help with your personal invitation link, your RSVP response, or your digital pass for Google Wallet, please reach out by email."
+      email_label: "SUPPORT EMAIL"
+      response_note: "We will reply to your message as soon as possible."
+      topics:
+        invitation_title: "INVITATIONS & RSVP"
+        invitation_body: "Let us know if you have trouble opening your personal link or need assistance updating your attendance."
+        wallet_title: "DIGITAL PASSES"
+        wallet_body: "If you run into any issue saving or viewing your event pass in Google Wallet, write to us and we will help."

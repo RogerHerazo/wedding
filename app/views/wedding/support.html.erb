@@ -1,0 +1,37 @@
+<% content_for :title, t("wedding.support.meta_title") %>
+
+<main class="support-page">
+  <div class="container">
+    <div class="support-topbar">
+      <span class="label-upper">ROSSIYROGER.COM</span>
+      <nav class="support-lang-switch" aria-label="<%= t("wedding.nav.language_aria") %>">
+        <%= link_to "ES", support_path(locale: nil), class: "lang-btn #{"active" if I18n.locale == :es}", lang: "es" %>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <%= link_to "EN", support_path(locale: :en), class: "lang-btn #{"active" if I18n.locale == :en}", lang: "en" %>
+      </nav>
+    </div>
+
+    <section class="support-card" aria-labelledby="support-heading">
+      <p class="label-upper support-eyebrow"><%= t("wedding.support.eyebrow") %></p>
+      <h1 id="support-heading" class="section-heading support-heading"><%= t("wedding.support.heading") %></h1>
+      <p class="support-intro"><%= t("wedding.support.intro") %></p>
+
+      <div class="support-contact-box">
+        <p class="label-upper support-contact-label"><%= t("wedding.support.email_label") %></p>
+        <a href="mailto:support@rossiyroger.com" class="support-email-link">support@rossiyroger.com</a>
+        <p class="support-response-note"><%= t("wedding.support.response_note") %></p>
+      </div>
+
+      <div class="support-topics">
+        <div class="support-topic">
+          <h2 class="label-upper"><%= t("wedding.support.topics.invitation_title") %></h2>
+          <p><%= t("wedding.support.topics.invitation_body") %></p>
+        </div>
+        <div class="support-topic">
+          <h2 class="label-upper"><%= t("wedding.support.topics.wallet_title") %></h2>
+          <p><%= t("wedding.support.topics.wallet_body") %></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>

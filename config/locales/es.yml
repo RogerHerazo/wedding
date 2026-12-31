@@ -304,3 +304,15 @@ es:
         totals_label: "RESUMEN GENERAL DE INVITADOS"
         totals_summary: "%{attending} confirmados · %{declined} no asisten · %{pending} pendientes (%{total} invitados totales)"
         reply_directly: "Responde directamente a este correo para escribirle a %{name}."
+    support:
+      meta_title: "Soporte — rossiyroger.com"
+      eyebrow: "ASISTENCIA PARA INVITADOS"
+      heading: "Soporte"
+      intro: "Si necesitas ayuda con tu enlace de invitación, tu confirmación de asistencia o tu pase digital para Google Wallet, escríbenos por correo electrónico."
+      email_label: "CORREO DE SOPORTE"
+      response_note: "Responderemos a tu mensaje lo antes posible."
+      topics:
+        invitation_title: "INVITACIONES Y RSVP"
+        invitation_body: "Indícanos el problema con tu enlace personal o cualquier ajuste que necesites realizar en tu confirmación."
+        wallet_title: "PASES DIGITALES"
+        wallet_body: "Si tienes algún inconveniente al guardar o visualizar tu pase de evento en Google Wallet, contáctanos para asistirte."
