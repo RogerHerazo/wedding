@@ -34,6 +34,7 @@ class InvitationsController < ApplicationController
     end
 
     deliver_rsvp_emails(@invitation)
+    GoogleWalletSync.sync_invitation_safely(@invitation) if GoogleWalletSync.auto_sync_enabled?
     message = confirmation_message(@invitation)
     whatsapp_url = rsvp_whatsapp_enabled? ? build_whatsapp_url(@invitation) : nil
     wallet_url = (@invitation.any_attending? && GoogleWalletPass.configured?) ? invitation_wallet_path(token: @invitation.token) : nil
@@ -114,9 +115,11 @@ class InvitationsController < ApplicationController
 
     return errors if errors.any?
 
-    ActiveRecord::Base.transaction do
-      @invitation.save!
-      @invitation.guests.each(&:save!)
+    GoogleWalletSync.without_auto_sync do
+      ActiveRecord::Base.transaction do
+        @invitation.save!
+        @invitation.guests.each(&:save!)
+      end
     end
 
     []

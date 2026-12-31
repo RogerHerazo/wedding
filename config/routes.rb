@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   namespace :admin do
-    resources :invitations
+    resources :invitations do
+      post :sync_wallet, on: :member
+    end
     resources :guests
     resources :tables
     resources :users

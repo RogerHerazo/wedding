@@ -48,6 +48,12 @@
                   target: "_blank",
                   rel: "noopener noreferrer",
                   class: "button" %>
+      <% if GoogleWalletPass.configured? %>
+        <%= button_to t("admin.invitations.sync_wallet"),
+                      sync_wallet_admin_invitation_path(page.resource),
+                      method: :post,
+                      class: "button button--alt" %>
+      <% end %>
     </div>
   </div>
 

@@ -84,6 +84,10 @@ es:
       copy_link: "Copiar enlace"
       copied: "¡Copiado!"
       send_whatsapp: "Enviar invitación por WhatsApp"
+      sync_wallet: "Sincronizar Google Wallet"
+      wallet_sync_updated: "Pase de Google Wallet actualizado en el dispositivo del invitado."
+      wallet_sync_not_saved: "Este invitado aún no ha guardado su pase en Google Wallet (cuando lo guarde, verá los datos actuales)."
+      wallet_sync_failed: "No se pudo sincronizar el pase de Google Wallet en este momento."
       whatsapp_share_message: |-
         ¡Hola %{label}! 💍
         Nos encantaría celebrar nuestra boda contigo el 3 de julio de 2027 en Barranquilla.

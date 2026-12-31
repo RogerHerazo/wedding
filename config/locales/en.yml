@@ -59,6 +59,10 @@ en:
       copy_link: "Copy link"
       copied: "Copied!"
       send_whatsapp: "Send invite via WhatsApp"
+      sync_wallet: "Sync Google Wallet"
+      wallet_sync_updated: "Google Wallet pass updated on the guest's device."
+      wallet_sync_not_saved: "This guest hasn't saved their Google Wallet pass yet (it will show the latest details when saved)."
+      wallet_sync_failed: "Could not sync the Google Wallet pass right now."
       whatsapp_share_message: |-
         Hi %{label}! 💍
         We would love to celebrate our wedding with you on July 3, 2027 in Barranquilla, Colombia.

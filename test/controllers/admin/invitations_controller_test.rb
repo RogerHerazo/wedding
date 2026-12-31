@@ -67,5 +67,18 @@ module Admin
       created_guest = Guest.find_by!(full_name: "Ana Herazo")
       assert_equal created_table, created_guest.table
     end
+
+    test "authenticated admin can trigger manual Google Wallet sync for an invitation" do
+      sign_in_as(@user)
+
+      original = GoogleWalletSync.method(:sync_invitation_safely)
+      GoogleWalletSync.define_singleton_method(:sync_invitation_safely) { |_inv, **_opts| :updated }
+
+      post sync_wallet_admin_invitation_path(@invitation)
+      assert_redirected_to admin_invitation_path(@invitation)
+      assert_equal I18n.t("admin.invitations.wallet_sync_updated"), flash[:notice]
+    ensure
+      GoogleWalletSync.define_singleton_method(:sync_invitation_safely, original)
+    end
   end
 end

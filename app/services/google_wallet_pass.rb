@@ -79,25 +79,16 @@ class GoogleWalletPass
       iat: issued_at,
       origins: ORIGINS,
       payload: {
-        eventTicketClasses: [ event_ticket_class ],
-        eventTicketObjects: [ event_ticket_object ]
+        eventTicketClasses: [ event_ticket_class_payload(include_review_status: true) ],
+        eventTicketObjects: [ event_ticket_object_payload ]
       }
     }
   end
 
-  private
-
-  def validate_configuration!
-    if @issuer_id.blank? || @service_account_email.blank? || @private_key_pem.blank?
-      raise ConfigurationError, "Google Wallet credentials are not configured"
-    end
-  end
-
-  def event_ticket_class
-    {
+  def event_ticket_class_payload(include_review_status: true)
+    payload = {
       id: pass_class_id,
       issuerName: "Rossimari & Roger",
-      reviewStatus: "UNDER_REVIEW",
       eventName: localized(
         es: "Boda de Rossimari y Roger",
         en: "Rossimari & Roger's Wedding"
@@ -131,9 +122,11 @@ class GoogleWalletPass
         { latitude: 11.001169, longitude: -74.808191 }
       ]
     }
+    payload[:reviewStatus] = "UNDER_REVIEW" if include_review_status
+    payload
   end
 
-  def event_ticket_object
+  def event_ticket_object_payload
     attending_guests = @invitation.guests.select(&:attending?)
     count = attending_guests.size
     table_names = attending_guests.filter_map { |guest| guest.table&.name }.uniq
@@ -153,11 +146,12 @@ class GoogleWalletPass
     )
 
     guest_names = attending_guests.map(&:full_name).join(", ")
+    guest_names = @invitation.label if guest_names.blank?
 
     {
       id: pass_object_id,
       classId: pass_class_id,
-      state: "ACTIVE",
+      state: @invitation.any_attending? ? "ACTIVE" : "INACTIVE",
       ticketHolderName: @invitation.label,
       ticketNumber: @invitation.seats_summary,
       seatInfo: {
@@ -214,6 +208,14 @@ class GoogleWalletPass
         ]
       }
     }
+  end
+
+  private
+
+  def validate_configuration!
+    if @issuer_id.blank? || @service_account_email.blank? || @private_key_pem.blank?
+      raise ConfigurationError, "Google Wallet credentials are not configured"
+    end
   end
 
   def invitation_primary_locale

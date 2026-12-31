@@ -10,6 +10,7 @@ class Invitation < ApplicationRecord
   normalizes :email, with: ->(email) { email.strip.downcase }
 
   before_validation :ensure_token, on: :create
+  after_commit :sync_google_wallet_pass, on: :update, if: :wallet_relevant_change?
 
   validates :label, presence: true, length: { maximum: 150 }
   validates :token, presence: true, uniqueness: true
@@ -71,5 +72,15 @@ class Invitation < ApplicationRecord
 
   def ensure_token
     self.token ||= SecureRandom.urlsafe_base64(16)
+  end
+
+  def wallet_relevant_change?
+    saved_change_to_label? || saved_change_to_locale?
+  end
+
+  def sync_google_wallet_pass
+    return unless GoogleWalletSync.auto_sync_enabled?
+
+    GoogleWalletSync.sync_invitation_safely(self)
   end
 end
