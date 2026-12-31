@@ -18,6 +18,7 @@ Rails.application.routes.draw do
     root "wedding#show"
     get "support", to: "wedding#support", as: :support
     get "i/:token", to: "invitations#show", as: :invitation
+    get "i/:token/wallet", to: "invitations#wallet", as: :invitation_wallet
     patch "i/:token/rsvp", to: "invitations#update", as: :invitation_rsvp
   end
 end

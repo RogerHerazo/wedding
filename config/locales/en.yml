@@ -229,6 +229,11 @@ en:
       accepted_message: "Thank you, %{name}. We cannot wait to celebrate with you in Barranquilla."
       declined_message: "Thank you for letting us know, %{name}. You will be missed."
       open_whatsapp: "OPEN IN WHATSAPP"
+      wallet_heading: "DIGITAL PASS"
+      wallet_note: "Save your wedding ticket to Google Wallet with ceremony times, maps, and your table assignment."
+      add_to_google_wallet: "ADD TO GOOGLE WALLET"
+      wallet_unavailable: "Google Wallet pass is not available right now."
+      wallet_requires_attendance: "Please confirm at least one attending guest to generate your Google Wallet pass."
       whatsapp:
         accepted_intro: |-
           Hi Rossimari & Roger!

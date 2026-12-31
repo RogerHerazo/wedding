@@ -12,6 +12,9 @@
   https://maps.app.goo.gl/p49JYpc8MsFBraPx7
 - <%= t("wedding.mailer.guest_confirmation.reception_line") %>
   https://www.google.com/maps/place/Country+International+Hotel/@11.0011692,-74.8081908,17z/
+<% if GoogleWalletPass.configured? %>
+<%= t("wedding.rsvp.add_to_google_wallet") %>: <%= @invitation.wallet_url %>
+<% end %>
 <% end %>
 <%= t("wedding.mailer.guest_confirmation.visit_site") %>: <%= @invitation.public_url %>#rsvp
 

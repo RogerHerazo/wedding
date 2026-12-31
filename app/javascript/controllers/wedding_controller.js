@@ -12,7 +12,9 @@ export default class extends Controller {
     "rsvpForm",
     "rsvpStatus",
     "rsvpSubmit",
-    "rsvpWhatsappFallback"
+    "rsvpWhatsappFallback",
+    "rsvpWalletBox",
+    "rsvpWalletLink"
   ]
 
   static values = {
@@ -194,6 +196,15 @@ export default class extends Controller {
       const data = await response.json()
       if (response.ok) {
         this.rsvpStatusTarget.textContent = data.message
+
+        if (this.hasRsvpWalletBoxTarget) {
+          if (data.wallet_url) {
+            if (this.hasRsvpWalletLinkTarget) this.rsvpWalletLinkTarget.href = data.wallet_url
+            this.rsvpWalletBoxTarget.hidden = false
+          } else {
+            this.rsvpWalletBoxTarget.hidden = true
+          }
+        }
 
         if (data.whatsapp_url) {
           if (waWindow && !waWindow.closed) {

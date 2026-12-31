@@ -14,6 +14,8 @@ class InvitationsControllerTest < ActionDispatch::IntegrationTest
     assert_select "h3.rsvp-invite-label", "Camila y Andrés"
     assert_select "form#rsvp-form"
     assert_select ".rsvp-table-box", /Mesa 4 — Amigos/
+    assert_select "#rsvp-wallet-box:not([hidden])"
+    assert_select "a#rsvp-wallet-link[href='#{invitation_wallet_path(token: invitation.token)}']"
   end
 
   test "opens English invitation automatically in English" do
@@ -62,6 +64,7 @@ class InvitationsControllerTest < ActionDispatch::IntegrationTest
     body = JSON.parse(response.body)
     assert_equal true, body["any_attending"]
     assert_nil body["whatsapp_url"]
+    assert_equal invitation_wallet_path(token: invitation.token), body["wallet_url"]
     assert_equal "Thank you, Sarah & Tom. We cannot wait to celebrate with you in Barranquilla.", body["message"]
 
     invitation.reload
@@ -154,5 +157,25 @@ class InvitationsControllerTest < ActionDispatch::IntegrationTest
     body = JSON.parse(response.body)
     assert_includes body["errors"], "Email address is required so we can send your confirmation."
     assert_includes body["errors"], "Please select whether Sarah's Guest will be attending."
+  end
+
+  test "redirects to Google Wallet save URL for attending invitation" do
+    invitation = invitations(:camila_and_andres)
+
+    get invitation_wallet_url(token: invitation.token)
+    assert_response :redirect
+    assert response.location.start_with?("https://pay.google.com/gp/v/save/")
+  end
+
+  test "redirects back to invitation when generating Google Wallet pass for declined invitation" do
+    invitation = invitations(:carlos_solo)
+
+    get invitation_wallet_url(token: invitation.token)
+    assert_redirected_to invitation_url(token: invitation.token, anchor: "rsvp")
+  end
+
+  test "returns 404 for unknown token on wallet endpoint" do
+    get invitation_wallet_url(token: "nonexistent-token")
+    assert_response :not_found
   end
 end

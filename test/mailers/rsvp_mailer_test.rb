@@ -13,6 +13,8 @@ class RsvpMailerTest < ActionMailer::TestCase
       assert_match "Camila Pérez", mail.text_part.body.decoded
       assert_match "Andrés Gómez", mail.html_part.body.decoded
       assert_match invitation.public_url, mail.text_part.body.decoded
+      assert_match invitation.wallet_url, mail.text_part.body.decoded
+      assert_match invitation.wallet_url, mail.html_part.body.decoded
       assert_match "Iglesia La Torcoroma", mail.text_part.body.decoded
     end
   end
@@ -38,6 +40,7 @@ class RsvpMailerTest < ActionMailer::TestCase
       assert_equal [ "carlos@example.com" ], mail.to
       assert_match "Te vamos a extrañar", mail.text_part.body.decoded
       assert_no_match(/Iglesia La Torcoroma/, mail.text_part.body.decoded)
+      assert_no_match(/#{Regexp.escape(invitation.wallet_url)}/, mail.text_part.body.decoded)
     end
   end
 

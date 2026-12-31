@@ -11,6 +11,18 @@ class InvitationsController < ApplicationController
     render "wedding/show"
   end
 
+  def wallet
+    unless GoogleWalletPass.configured?
+      return redirect_to invitation_path(token: @invitation.token, anchor: "rsvp"), alert: I18n.t("wedding.rsvp.wallet_unavailable")
+    end
+
+    unless @invitation.any_attending?
+      return redirect_to invitation_path(token: @invitation.token, anchor: "rsvp"), alert: I18n.t("wedding.rsvp.wallet_requires_attendance")
+    end
+
+    redirect_to GoogleWalletPass.new(@invitation).save_url, allow_other_host: true
+  end
+
   def update
     unless @invitation.editable?
       return respond_with_error([ I18n.t("wedding.rsvp.deadline_passed") ])
@@ -24,6 +36,7 @@ class InvitationsController < ApplicationController
     deliver_rsvp_emails(@invitation)
     message = confirmation_message(@invitation)
     whatsapp_url = rsvp_whatsapp_enabled? ? build_whatsapp_url(@invitation) : nil
+    wallet_url = (@invitation.any_attending? && GoogleWalletPass.configured?) ? invitation_wallet_path(token: @invitation.token) : nil
 
     respond_to do |format|
       format.json do
@@ -31,7 +44,8 @@ class InvitationsController < ApplicationController
           id: @invitation.id,
           any_attending: @invitation.any_attending?,
           message: message,
-          whatsapp_url: whatsapp_url
+          whatsapp_url: whatsapp_url,
+          wallet_url: wallet_url
         }, status: :ok
       end
       format.html do

@@ -1459,3 +1459,55 @@ button {
     gap: 24px;
   }
 }
+
+/* Google Wallet pass box inside RSVP drawer */
+.rsvp-wallet-box {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--frame);
+}
+
+.rsvp-wallet-box[hidden] {
+  display: none;
+}
+
+.rsvp-wallet-eyebrow {
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.rsvp-wallet-note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.wallet-pass-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  background-color: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  font-family: 'Arimo', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.wallet-pass-btn:hover,
+.wallet-pass-btn:focus-visible {
+  background-color: transparent;
+  color: var(--ink);
+}
+
+.wallet-pass-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}

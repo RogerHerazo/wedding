@@ -55,6 +55,10 @@ class Invitation < ApplicationRecord
     "#{base_url.chomp('/')}/i/#{token}"
   end
 
+  def wallet_url(base_url: "https://rossiyroger.com")
+    "#{base_url.chomp('/')}/i/#{token}/wallet"
+  end
+
   def whatsapp_share_url(base_url: "https://rossiyroger.com")
     url = public_url(base_url: base_url)
     text = I18n.with_locale(locale.to_sym) do

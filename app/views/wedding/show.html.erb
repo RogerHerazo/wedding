@@ -615,6 +615,29 @@
           </div>
           <p class="rsvp-deadline-note"><%= t("wedding.rsvp.deadline_passed") %></p>
         <% end %>
+
+        <% if google_wallet_enabled? %>
+          <div class="rsvp-wallet-box"
+               id="rsvp-wallet-box"
+               data-wedding-target="rsvpWalletBox"
+               <%= "hidden" unless @invitation.any_attending? %>>
+            <div class="label-upper rsvp-wallet-eyebrow"><%= t("wedding.rsvp.wallet_heading") %></div>
+            <p class="rsvp-wallet-note"><%= t("wedding.rsvp.wallet_note") %></p>
+            <a href="<%= invitation_wallet_path(token: @invitation.token) %>"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="wallet-pass-btn"
+               id="rsvp-wallet-link"
+               data-wedding-target="rsvpWalletLink">
+              <svg class="wallet-pass-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <rect x="2.5" y="5" width="19" height="14"></rect>
+                <path d="M2.5 9.5h19"></path>
+                <path d="M16 14h2.5"></path>
+              </svg>
+              <span><%= t("wedding.rsvp.add_to_google_wallet") %></span>
+            </a>
+          </div>
+        <% end %>
       <% else %>
         <div class="rsvp-invite-only" id="rsvp-invite-only">
           <div class="label-upper"><%= t("wedding.rsvp.invite_only_heading") %></div>

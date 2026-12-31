@@ -263,6 +263,11 @@ es:
       accepted_message: "Gracias, %{name}. ¡Qué alegría celebrar contigo en Barranquilla!"
       declined_message: "Gracias por avisarnos, %{name}. Te vamos a extrañar."
       open_whatsapp: "ABRIR EN WHATSAPP"
+      wallet_heading: "PASE DIGITAL"
+      wallet_note: "Guarda tu entrada de la boda en Google Wallet con los horarios, mapas y tu mesa asignada."
+      add_to_google_wallet: "AGREGAR A GOOGLE WALLET"
+      wallet_unavailable: "El pase de Google Wallet no está disponible en este momento."
+      wallet_requires_attendance: "Confirma al menos un invitado asistente para generar tu pase de Google Wallet."
       whatsapp:
         accepted_intro: |-
           ¡Hola Rossimari y Roger!
